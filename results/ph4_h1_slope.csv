@@ -1,0 +1,15 @@
+level,metric,class,n,share_pct
+core,steep_share,,78,3.213844
+core,b5_class,1,31,1.277297
+core,b5_class,2,47,1.936547
+core,b5_class,3,109,4.491141
+core,b5_class,4,470,19.365472
+core,b5_class,5,1770,72.929543
+core,b5_modal,5,1770,72.929543
+belt,steep_share,,1708,18.31439
+belt,b5_class,1,839,8.996354
+belt,b5_class,2,869,9.318036
+belt,b5_class,3,1282,13.746515
+belt,b5_class,4,2488,26.678104
+belt,b5_class,5,3848,41.260991
+belt,b5_modal,5,3848,41.260991

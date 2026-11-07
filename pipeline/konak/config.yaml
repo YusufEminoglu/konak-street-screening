@@ -1,0 +1,159 @@
+# Konak boru hatti — yapilandirma (tum degisiklikler BURADAN yapilir; kod degismez)
+# Calistirma:
+#   python build_konak.py --stage ham        # agir isler (mekansal birlestirme, mesafeler, ag). Alan/kaynak degisince.
+#   python build_konak.py --stage gosterge   # hafif: esik/sinif eslemesi. Esik degisince saniyeler icinde.
+#   python build_konak.py --stage all
+# Durum etiketleri: form = anket formu olcegi (02_forms/.../kategori_olcekleri.md);
+#                   kaynakli = mevcut kod/raporla ayni; varsayim = raporda kabul edilen varsayim; taslak = oneri, dogrulanmali
+
+surum: v4
+cikti: 04_processed_data/konak/konak_v4.gpkg
+crs: 5253                      # ITRF96 / TM27 (projedeki isleme CRS'i)
+
+alan:
+  ilce: KONAK                  # akilli_db.gpkg / ILCEALANI.ADINUMARASI. Baska ilce veya liste icin degistir
+  ek_mahalleler:               # ilce disindan eklenen mahalleler
+    - {ilce: BAYRAKLI, mahalle: ADALET}   # KBS'de ADALET tek kayit ve Bayrakli ilcesinde (kullanici 'Bornova' dedi; teyit)
+  mahalle_filtre: []           # bos = ilcenin tum mahalleleri; dolu ise yalnizca bu adlar (KBS MAHALLE.ADINUMARASI)
+  veri_tampon_m: 1000          # komsuluk/ag/mesafe hesaplari icin sinir disi tampon; cikti yalnizca sinir ici
+
+girdi:
+  akilli_db: 03_raw_data/external/akilli_db.gpkg
+  diri_dir: 03_raw_data/external/diri_published
+  maks: buildings_maks_enriched.parquet
+  yol_zengin: roads_ibb_enriched.geojson
+  dem: izmir_11_elevation_5m.tif
+  gaz_hat: izmirgaz_steel_pipelines.geojson
+  gaz_vana: izmirgaz_valves.geojson
+  gaz_istasyon: izmirgaz_gas_stations.geojson
+  nufus_tuik: mahalle_population_2024.geojson
+  toplanma: 03_raw_data/external/afet_isleri_toplanma_20260806/AFET TOPLANMA ALANLARI JANDARMA.shp
+  toplanma_kodlama: cp1254
+  toplanma_alan_kolon: field_24          # Kullanim Alani (m2). 'Otomatik H' = poligondan otomatik alan
+  afad_eski: 03_raw_data/external/afad_toplanma_alanlari.gpkg   # 2.382 nokta, alan bilgisi YOK (yalniz karsilastirma)
+  afad_eski_katman: afad_toplanma
+  park: 03_raw_data/external/osm_park_yesil.gpkg
+  park_katman: park_yesil
+  osm_sanayi: 03_raw_data/external/osm_sanayi_akaryakit.gpkg
+  upi: 03_raw_data/external/upi/mahalle_30ilce_upi_sosyoekonomik.gpkg
+  dask_dir: 03_raw_data/external/dask
+  parsel_konak: 03_raw_data/external/tapu_parsel_konak/konak_parseller.gpkg
+
+morfoloji:                     # bina/ada/parsel vekili olculeri (gosterge degil; ham olcut havuzu)
+  etkin: true
+  kat_yuksekligi_m: 3.0        # yukseklik = zemin ustu kat x 3,0 m (varsayim)
+  sokak_arama_m: 60            # cephe/derinlik icin en yakin yola azami mesafe
+  komsuluk_tolerans_m: 0.5     # bitisik/ortak duvar toleransi
+  ada_ic_tampon_m: -3.0        # yol ekseninden ada kenarina ~yarim yol genisligi
+  ada_max_alan_m2: 500000
+  tesselasyon: true            # parsel vekili (ada ici Voronoi)
+  tesselasyon_ornek_m: 4.0
+
+ag:                            # yol agi olcutleri (C2/C3 model girdisi ve baglam)
+  etkin: true
+  aci_yaricaplari: [400, 800]  # NAIN/NACH metrik yaricaplari
+  global_ornek_n: 1500         # 'n' (global) yaricap icin kaynak ornegi (0 = tam)
+  metrik_yaricaplari: [400, 800]   # betweenness / harmonic / reach / gravity
+  gravity_beta_katsayi: 3.0    # beta = katsayi / R
+
+gostergeler:
+  # esik: 4 adet -> 5 sinif (1=en kirilgan, 5=en direncli); ters: true ise yuksek deger kotu
+  A2: {durum: kaynakli, esik: [0.10, 0.30, 0.50, 0.75], ters: true, grid_m: 100}
+  A3: {durum: kaynakli, esik: [2, 4, 7, 10], ters: true}
+  A5: {durum: kaynakli, esik: [1, 3, 5, 8], ters: false, arama_yaricapi_m: 200}
+  C1: {durum: kaynakli, esik: [10, 30, 75, 150], ters: true,
+       hane_buyuklugu: 2.20,
+       yontem: konut_birimi}             # konut_birimi (MAKS konut sayisi) | tum_birim (PGR_2 yontemi)
+  B1: {durum: kaynakli, esik: [8, 12, 17, 25], ters: false,
+       serit_genisligi_m: 3.5,
+       kaldirim_orani: 0.25,             # VARSAYIM: kaldirim = 0,25 x serit x 3,5 m (mevcut sistemdeki sidewalk_width_est kurali: 0,875 m/serit)
+       serit_eksik: diri_lanes}          # diri_lanes | bir_serit  (KBS'de ~%10 serit eksik)
+  B2: {durum: varsayim, esik: [2.0, 4.0, 7.0], yok_sinif: 1}   # form: <2 m=2, 2-4=3, 4-7=4, >7=5, yok=1; deger B1'deki varsayimdan gelir
+  B4: {durum: kaynakli, esik: [50, 100, 200, 300], ters: true}
+  B5: {durum: kaynakli, esik: [2, 6, 10, 15], ters: true,
+       olcut: slope_pct_net}             # slope_pct_net (|Zbas-Zbit|/L, PGR_1/2 tanimi) | slope_pct_mean_abs | slope_pct_p95_abs
+       # NOT: mean_abs/p95 duz alanda bile gurultu uretir (14 mah. duz alanda medyan %3,1). Duyarlilik analizi icin kullan.
+  C4: {durum: form, esik: [0.5, 0.8, 1.0, 1.3], ters: true,   # form: <0,5=5, 0,5-0,8=4, 0,8-1,0=3, 1,0-1,3=2, >1,3=1 (arac/hane)
+       upi_yil: 2030,                    # 2015 (temel yil) | 2030 (UPI projeksiyonu) — karar: 2030
+       hane_buyuklugu: 2.20}
+  C5: {durum: form, esik: [200, 500, 750, 1500], ters: true,  # form: <200=5, 201-500=4, 501-750=3, 751-1500=2, >1500=1
+       olcut: ag}                        # ag (yol agi mesafesi) | oklid
+  C6: {durum: form, esik: [0.1, 1.0, 2.0, 2.5], ters: false,  # form m2/kisi: <0,1 veya yok=1, 0,1-1=2, 1-2=3, 2-2,5=4, >2,5=5
+       hizmet_yaricapi_m: 1500,          # bu mesafenin otesindeki bina "alani yok" (sinif 1)
+       nufus: nufus_konut,               # nufus_konut | nufus_tum_bb
+       park_tampon_m: 500}               # yalniz ham sutun (park_alan_m2) icin; sinifta kullanilmaz
+  C7: {durum: form, esik: [100, 250, 500, 1000], ters: false, # form: <100 m=1, 101-250=2, 251-500=3, 501-1000=4, >1000=5
+       kaynaklar: [gaz_istasyon, osm_sanayi, bina_sanayi]}   # en yakin tehlike kaynagina mesafe (min)
+       # KARAR: celik dogalgaz hatti tehlike kaynagi SAYILMAZ: binalarin %41'i hatta <250 m (ayirt edici degil;
+       # hatlarin tamami >= 4 barg). Ham kolon c7_gaz_hat_m kalir; eklemek icin listeye 'gaz_hat' yazin.
+
+siniflar:
+  # A1: bagimsiz bolum KULLANIMTURU kodu -> kategori.
+  # KOD ANLAMLARI RESMI: DM/data/01_raw/maks_20260916/16.09.2026/BbDomainKodlari.xlsx (MAKS domain kodlari)
+  #   1 Binalar | 3 Ortak Alan | 11 Ikamet amacli binalar | 12 Ikamet harici binalar | 1110 Mesken
+  #   1130 Halka acik ikamet yeri | 1211 Otel | 1212 Diger kisa sureli konaklama | 1220 Ofis ve isyeri
+  #   1230 Toptan/perakende ticaret | 1241 Ulasim ve iletisim | 1242 Garaj | 1251 Sanayi | 1252 Depolar
+  #   1261 Kamu eglence | 1262 Muze/kutuphane | 1263 Okul/universite/arastirma | 1264 Saglik ve bakim
+  #   1265 Spor | 1271 Tarim ve hayvancilik | 1272 Ibadet/dini | 1273 Tarihi ve koruma altindaki abideler
+  #   1274 Kamu guvenligi ve savunma.   BB TIP: 1 = Kamu, 2 = Ozel
+  a1_kod_kategori:
+    "11": konut
+    "1110": konut
+    "1130": konut_toplu
+    "1211": konaklama
+    "1212": konaklama
+    "1220": ofis
+    "1230": ticaret
+    "1241": ulasim
+    "1242": otopark
+    "1251": sanayi
+    "1252": depo
+    "1261": kultur_eglence
+    "1262": kultur_eglence
+    "1263": egitim
+    "1264": saglik
+    "1265": spor
+    "1271": tarim
+    "1272": ibadet
+    "1273": tarihi_abide
+    "1274": kamu_guvenlik
+  a1_kategori_sinif:                    # PGR_2 tablosundan; yeni form A1 kategorileriyle teyit gerekli
+    konut: 4
+    ticaret: 2
+    ofis: 2
+    konaklama: 2
+    sanayi: 1
+    depo: 1
+    egitim: 3
+    saglik: 3
+    ibadet: 5
+    kultur_eglence: 5
+    spor: 5
+    ulasim: 3
+    otopark: 5
+    konut_toplu: 3
+    tarim: 5
+    tarihi_abide: 5
+    kamu_guvenlik: 3
+    kamu: 3                             # yalniz yapi tipi KAMU olup bagimsiz bolum kaydi olmayanlar icin
+  a1_birlestirme: baskin               # baskin (en cok birimli kategori) | en_kirilgan
+
+  a7_yil_esik: [1975, 1998, 2007, 2018]
+  a7_donem_sinif:                        # MAKS yonetmelik_donemi etiketi -> sinif
+    "Pre-1975 (Yönetmelik Öncesi)": 1
+    "1975-1997 (1975 Deprem Yönetmeliği)": 2
+    "1998-2006 (1998 Deprem Yönetmeliği)": 3
+    "2007-2018 (2007 Deprem Yönetmeliği)": 4
+    "2019+ (2018 TBDY)": 5
+  a7_dask_sinif:                         # DASK BINAINSAYILI sinifi -> A7 sinifi (yaslidan gence)
+    "1975 VE ÖNCESİ": 1
+    "1976 - 1999": 2
+    "2000 - 2006": 3
+    "2007 - 2019": 4
+    "2020 VE SONRASI": 5
+  a7_kademe: [maks, dask, ada_mod]       # sirayla denenir; 'maks_tahmin' eklenirse MAKS'in tahminli donemi son care olur
+  a7_ada_mod_min_bilinen: 2              # ada modu icin ada icinde en az bu kadar bilinen bina
+
+  b3_yoltip_sinif: {durum: taslak, BULVAR: 5, CADDE: 4, MEYDAN: 4, SOKAK: 2}
+  b6_kaplama_sinif: {durum: taslak, Asfalt: 4, Beton: 5, Parke: 3, Stabilize: 2, Boş: 1}   # etiketler DIRI 'pavement' kolonundan
+  b9_yontem: yok                         # yok | cikmaz  (form B9 = yol yapilari; KBS'de kopru/viyaduk alani yok)

@@ -1,0 +1,5 @@
+level,n_buildings,n_A7_missing,share_missing_pct,n_neighbourhoods,nbhd_share_missing_median_pct,nbhd_share_missing_p10_pct,nbhd_share_missing_p90_pct,nbhd_share_missing_min_pct,nbhd_share_missing_max_pct,cliff_delta,delta_lo,delta_hi,p_nbhd_mw
+core,8729,2729,31.264,13,31.29,2.522,59.002,0.87,67.788,,,,
+belt,54606,16764,30.7,100,24.024,0.0,53.909,0.0,93.548,,,,
+district,63335,19493,30.778,113,24.347,0.0,55.281,0.0,93.548,,,,
+core_minus_belt,,,0.564,,,,,,,0.0056,-0.137,0.1474,0.34199371636537446

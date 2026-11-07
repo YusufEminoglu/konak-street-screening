@@ -1,0 +1,3 @@
+level,n_streets,n_ca_baseline_nach800,share_ca_baseline_nach800,n_ca_angular_majority,share_ca_angular_majority,n_ca_density_majority,share_ca_density_majority,n_ca_both_majority,share_ca_both_majority,n_ca_all12,share_ca_all12,n_ca_union_majority,share_ca_union_majority
+core,2438,282,11.566858,305,12.510254,37,1.517637,23,0.943396,0,0.0,319,13.084495
+belt,9334,2217,23.751875,1678,17.977287,3348,35.868867,982,10.520677,201,2.153418,4044,43.325477

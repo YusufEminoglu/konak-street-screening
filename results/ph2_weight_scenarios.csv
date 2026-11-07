@@ -1,0 +1,8 @@
+scenario,kendall_tau,topk250,topk500,topk1000,critical_axis_n,critical_axis_retained_share
+baseline,0.999999,1.0,1.0,1.0,2499,1.0
+equal_weights,0.767243,0.54,0.584,0.692,2365,0.839136
+bwm_only_dim_equal,0.914603,0.876,0.848,0.882,2379,0.918768
+ahp_only_indicator_equal,0.808341,0.624,0.658,0.741,2440,0.881152
+critic,0.706909,0.46,0.538,0.633,2441,0.815926
+legacy_null_as_1,0.779301,0.544,0.614,0.694,2380,0.831132
+experts_cr_lt_010,0.938568,0.9,0.88,0.906,2474,0.960784

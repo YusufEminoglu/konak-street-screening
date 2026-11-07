@@ -1,0 +1,7 @@
+set,n_segments,n_with_selected_neighbour,share_in_component_ge2_pct,share_in_component_ge3_pct,n_components,largest_component_n,median_component_size,mean_length_m,median_length_m,n_core,n_on_anafartalar
+unanimous_12_of_12,201,172,85.572,68.657,67,33,2,37.0,34.81,0,14
+majority_both_families,1005,893,88.856,77.91,240,117,2,37.91,33.21,23,33
+baseline_critical_axis,2499,2324,92.997,85.794,394,406,2,44.76,37.97,282,36
+all_segments_district,11772,,,,,,,55.25,42.02,,
+all_segments_core,2438,,,,,,,72.91,52.56,,
+all_segments_belt,9334,,,,,,,50.64,40.15,,
