@@ -1,0 +1,196 @@
+{
+  "files": {
+    "png": "D:\\TubitakDeprem\\11_manuscripts\\03_screening_critical_district\\figures\\nh\\supp\\figS6_emergency_access_setting.png",
+    "pdf": "D:\\TubitakDeprem\\11_manuscripts\\03_screening_critical_district\\figures\\nh\\supp\\figS6_emergency_access_setting.pdf",
+    "png_mb": 2.995,
+    "pdf_mb": 1.451
+  },
+  "facilities": {
+    "hosp_total": 37,
+    "hosp_konak": 20,
+    "hosp_buf3km": 17,
+    "hosp_emergency": 19,
+    "fire_total": 4,
+    "fire_konak": 2,
+    "fire_buf3km": 2
+  },
+  "baseline_distances_m": {
+    "ext_hosp_mean": 1040.3,
+    "noext_hosp_mean": 1218.8,
+    "ext_hosp_emerg_mean": 1505.5,
+    "ext_fire_mean": 1896.7,
+    "noext_fire_mean": 2517.3,
+    "ext_hosp_gt2km_pct": 9.77,
+    "ext_fire_gt2km_pct": 40.05
+  },
+  "k500_hospital_vs_fire": {
+    "B_ke": {
+      "random_hosp_pct": 6.48,
+      "random_fire_pct": 6.11,
+      "lists": {
+        "C_nain_400": {
+          "hosp_pct": 2.81,
+          "fire_pct": 7.4
+        },
+        "G_nach_800": {
+          "hosp_pct": 1.99,
+          "fire_pct": 3.48
+        },
+        "C_nach_800": {
+          "hosp_pct": 4.84,
+          "fire_pct": 7.62
+        },
+        "L8_threeaxis_comp": {
+          "hosp_pct": 5.12,
+          "fire_pct": 6.56
+        },
+        "L4_vuln": {
+          "hosp_pct": 14.3,
+          "fire_pct": 14.2
+        },
+        "L2_composite": {
+          "hosp_pct": 11.93,
+          "fire_pct": 9.65
+        },
+        "L1_twoaxis": {
+          "hosp_pct": 12.17,
+          "fire_pct": 9.7
+        },
+        "C_betweenness_800": {
+          "hosp_pct": 7.74,
+          "fire_pct": 8.42
+        },
+        "L5_robust9": {
+          "hosp_pct": 9.14,
+          "fire_pct": 7.99
+        }
+      }
+    },
+    "B_haz": {
+      "random_hosp_pct": 8.66,
+      "random_fire_pct": 9.14,
+      "lists": {
+        "C_nain_400": {
+          "hosp_pct": 29.53,
+          "fire_pct": 42.63
+        },
+        "G_nach_800": {
+          "hosp_pct": 38.82,
+          "fire_pct": 38.98
+        },
+        "C_nach_800": {
+          "hosp_pct": 24.89,
+          "fire_pct": 27.47
+        },
+        "L8_threeaxis_comp": {
+          "hosp_pct": 15.11,
+          "fire_pct": 18.52
+        },
+        "L4_vuln": {
+          "hosp_pct": 3.83,
+          "fire_pct": 4.26
+        },
+        "L2_composite": {
+          "hosp_pct": 4.36,
+          "fire_pct": 3.57
+        },
+        "L1_twoaxis": {
+          "hosp_pct": 4.0,
+          "fire_pct": 3.28
+        },
+        "C_betweenness_800": {
+          "hosp_pct": 2.33,
+          "fire_pct": 2.67
+        },
+        "L5_robust9": {
+          "hosp_pct": 1.5,
+          "fire_pct": 1.03
+        }
+      }
+    },
+    "B_mix": {
+      "random_hosp_pct": 6.12,
+      "random_fire_pct": 5.73,
+      "lists": {
+        "C_nain_400": {
+          "hosp_pct": 6.74,
+          "fire_pct": 21.3
+        },
+        "G_nach_800": {
+          "hosp_pct": 9.17,
+          "fire_pct": 11.92
+        },
+        "C_nach_800": {
+          "hosp_pct": 7.2,
+          "fire_pct": 11.09
+        },
+        "L8_threeaxis_comp": {
+          "hosp_pct": 9.04,
+          "fire_pct": 9.99
+        },
+        "L4_vuln": {
+          "hosp_pct": 9.29,
+          "fire_pct": 8.92
+        },
+        "L2_composite": {
+          "hosp_pct": 8.84,
+          "fire_pct": 6.01
+        },
+        "L1_twoaxis": {
+          "hosp_pct": 8.83,
+          "fire_pct": 5.7
+        },
+        "C_betweenness_800": {
+          "hosp_pct": 6.22,
+          "fire_pct": 6.21
+        },
+        "L5_robust9": {
+          "hosp_pct": 5.8,
+          "fire_pct": 4.06
+        }
+      }
+    },
+    "B_emp": {
+      "random_hosp_pct": 6.14,
+      "random_fire_pct": 5.63,
+      "lists": {
+        "C_nain_400": {
+          "hosp_pct": 8.87,
+          "fire_pct": 32.7
+        },
+        "G_nach_800": {
+          "hosp_pct": 11.56,
+          "fire_pct": 13.16
+        },
+        "C_nach_800": {
+          "hosp_pct": 8.57,
+          "fire_pct": 11.37
+        },
+        "L8_threeaxis_comp": {
+          "hosp_pct": 5.42,
+          "fire_pct": 5.34
+        },
+        "L4_vuln": {
+          "hosp_pct": 5.63,
+          "fire_pct": 4.38
+        },
+        "L2_composite": {
+          "hosp_pct": 5.87,
+          "fire_pct": 3.39
+        },
+        "L1_twoaxis": {
+          "hosp_pct": 5.9,
+          "fire_pct": 3.35
+        },
+        "C_betweenness_800": {
+          "hosp_pct": 5.63,
+          "fire_pct": 5.18
+        },
+        "L5_robust9": {
+          "hosp_pct": 3.97,
+          "fire_pct": 2.61
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "files": {
+    "png": "D:\\TubitakDeprem\\11_manuscripts\\03_screening_critical_district\\figures\\nh\\supp\\figS2_indicator_provenance.png",
+    "pdf": "D:\\TubitakDeprem\\11_manuscripts\\03_screening_critical_district\\figures\\nh\\supp\\figS2_indicator_provenance.pdf",
+    "png_mb": 2.106,
+    "pdf_mb": 0.689
+  },
+  "a7_dominant_street_counts": {
+    "maks": 452,
+    "dask": 2499,
+    "ada_mod": 4627,
+    "yok": 3873,
+    "none": 321
+  },
+  "a7_building_district": {
+    "n": 63335,
+    "obs_pct": 22.969922,
+    "maks_pct": 4.04042,
+    "dask_pct": 18.929502,
+    "imp_pct": 46.252467,
+    "miss_pct": 30.777611,
+    "core_obs_pct": 32.317562,
+    "belt_obs_pct": 21.475662,
+    "zero_obs_streets_pct": 11.116933
+  },
+  "b1_b2": {
+    "rho_cont": 1.0,
+    "rho_cls": 0.363953,
+    "b2_class2_pct": 96.432212,
+    "b2_weight_dim_b_pct": 17.622297,
+    "lane_counts": [
+      {
+        "yol_genislik_m": 0.0,
+        "kaldirim_m": 0.0,
+        "B1": 1.0,
+        "B2": 1.0,
+        "n": 8
+      },
+      {
+        "yol_genislik_m": 4.375,
+        "kaldirim_m": 0.875,
+        "B1": 1.0,
+        "B2": 2.0,
+        "n": 5026
+      },
+      {
+        "yol_genislik_m": 8.75,
+        "kaldirim_m": 1.75,
+        "B1": 2.0,
+        "B2": 2.0,
+        "n": 6326
+      },
+      {
+        "yol_genislik_m": 13.125,
+        "kaldirim_m": 2.625,
+        "B1": 3.0,
+        "B2": 3.0,
+        "n": 339
+      },
+      {
+        "yol_genislik_m": 17.5,
+        "kaldirim_m": 3.5,
+        "B1": 4.0,
+        "B2": 3.0,
+        "n": 71
+      },
+      {
+        "yol_genislik_m": 21.875,
+        "kaldirim_m": 4.375,
+        "B1": 4.0,
+        "B2": 4.0,
+        "n": 2
+      }
+    ]
+  }
+}

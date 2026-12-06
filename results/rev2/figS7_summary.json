@@ -1,0 +1,76 @@
+{
+  "files": {
+    "png": "D:\\TubitakDeprem\\11_manuscripts\\03_screening_critical_district\\figures\\nh\\supp\\figS7_budget_curves_all25.png",
+    "pdf": "D:\\TubitakDeprem\\11_manuscripts\\03_screening_critical_district\\figures\\nh\\supp\\figS7_budget_curves_all25.pdf",
+    "png_mb": 2.433,
+    "pdf_mb": 0.084
+  },
+  "n_lists": 25,
+  "budgets_k": [
+    100,
+    250,
+    500,
+    589,
+    1177
+  ],
+  "k500_capped_extremes": {
+    "B_ke": {
+      "best_list": "L4_vuln",
+      "best_pct": 14.25,
+      "worst_list": "G_harmonic_800",
+      "worst_pct": 1.41,
+      "random_pct": 6.3
+    },
+    "B_haz": {
+      "best_list": "G_nach_n",
+      "best_pct": 40.27,
+      "worst_list": "C_harmonic_400",
+      "worst_pct": 0.62,
+      "random_pct": 8.9
+    },
+    "B_mix": {
+      "best_list": "C_nain_400",
+      "best_pct": 14.02,
+      "worst_list": "G_harmonic_800",
+      "worst_pct": 1.65,
+      "random_pct": 5.93
+    },
+    "B_emp": {
+      "best_list": "C_nain_n",
+      "best_pct": 22.67,
+      "worst_list": "C_harmonic_400",
+      "worst_pct": 1.37,
+      "random_pct": 5.88
+    }
+  },
+  "k500_efficiency_extremes": {
+    "B_ke": {
+      "best_list": "L5_tier5_8",
+      "best_pct": 15.21,
+      "worst_list": "G_harmonic_800",
+      "worst_pct": 2.35,
+      "random_pct": 5.24
+    },
+    "B_haz": {
+      "best_list": "G_nach_800",
+      "best_pct": 24.4,
+      "worst_list": "C_reach_bina_800",
+      "worst_pct": 1.89,
+      "random_pct": 5.79
+    },
+    "B_mix": {
+      "best_list": "C_nain_400",
+      "best_pct": 14.97,
+      "worst_list": "G_harmonic_800",
+      "worst_pct": 2.29,
+      "random_pct": 5.01
+    },
+    "B_emp": {
+      "best_list": "C_nain_400",
+      "best_pct": 18.04,
+      "worst_list": "G_harmonic_800",
+      "worst_pct": 2.19,
+      "random_pct": 4.88
+    }
+  }
+}

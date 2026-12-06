@@ -1,0 +1,1631 @@
+{
+  "task": "w2_hazard",
+  "seed": 20261024,
+  "bootstrap_B": 2000,
+  "analysis_crs": "EPSG:5253",
+  "n_streets": 11772,
+  "total_len_km": 650.423523,
+  "direction_contract": "KE_ni 1..5 (5=least vulnerable/resilient); H 1..3 (3=highest ground hazard).",
+  "h_definition": {
+    "H_3_high": "tbdy_majority in {ZE, ZF} OR liq_majority in {high, critical}",
+    "H_2_moderate": "not H=3 AND (tbdy_majority == ZD OR liq_majority == moderate)",
+    "H_1_low": "otherwise (tbdy_majority in {ZA, ZB, ZC} AND liq_majority in {none, low})",
+    "slope_hazard_flag": "landslide_flag (any intersection with verified MTA selHY landslide polygons; debris_flow_rockfall_zones.geojson excluded after audit)",
+    "tie_breaking": "Deterministic worst-case class priority (ZE > ZD > ZC > ZB; critical > high > moderate > low > none)."
+  },
+  "provenance": {
+    "kaynak_file": "03_raw_data/external/diri_published/KAYNAK.md",
+    "copy_date": "2026-10-14",
+    "upstream_source": "DIRI platform published layers (verbatim md5-verified copy; context layers excluded from KE_ni)",
+    "layer_provenance": {
+      "soil_tbdy_vs30.geojson": "KAYNAK.md: context layer for alluvial vs slope comparison; in-file source: AFAD MASW Vs30 (06.08.2026) -> vs30_idw_100m -> 150 m grid cell centres; TBDY 2018 Table 16.1 (classes ZB, ZC, ZD, ZE).",
+      "soil_liquefaction.geojson": "KAYNAK.md: context layer for alluvial vs slope comparison; DİRİ published liquefaction susceptibility polygons (4 classes mapped 1:1 to a coarser soil-class zonation: Yok/ZB-ZA, Düşük/ZC, Yüksek/ZD, Kritik/ZE).",
+      "landslide_hazard_zones.geojson": "KAYNAK.md: context layer for sloped-fabric interpretation; in-file layer selHY_* (MTA 1:25,000 landslide inventory vector sheets; Konak sheet selHY_L_18_a2, TIP=1 and TIP=2; 4 polygons on Kadifekale/Kubilay/2.Kadriye/Süvari slopes).",
+      "debris_flow_rockfall_zones.geojson": "KAYNAK.md lists this as a slope context layer, but inspection of attributes (layer=selMR_*, TIP=11/12/13/14, ADI='İZMİR' [443 ha over flat coastal Alsancak/Halkapınar, mean slope 1.75%], 'ALSANCAK', 'GÖZTEPE MAH.', 'KÜLTÜR', etc.; 1.00 km2 self-overlap) shows these are mislabelled MTA settlement-centre (Merkez) polygons, NOT debris-flow/rockfall hazard zones. EXCLUDED from H and slope_hazard_flag."
+    },
+    "kaynak_n_lines": 24
+  },
+  "afad_tdth_pga_search": {
+    "searched_dirs": [
+      "03_raw_data",
+      "04_processed_data"
+    ],
+    "found_files": [],
+    "afad_tdth_pga_available": false,
+    "note": "No AFAD TDTH PGA / spectral-acceleration layer exists in 03_raw_data or 04_processed_data; analysis covers local ground-condition hazard only (site class Vs30/TBDY-2018, liquefaction susceptibility, landslide zones)."
+  },
+  "layers": {
+    "soil_tbdy_vs30": {
+      "file": "soil_tbdy_vs30.geojson",
+      "original_crs": "EPSG:4326",
+      "analysis_crs": "EPSG:5253",
+      "n_features_total": 4,
+      "n_polygons_in_konak_bbox": 40,
+      "geom_types_raw": {
+        "MultiPolygon": 4
+      },
+      "n_invalid_geoms_raw": 0,
+      "self_overlap_in_bbox_m2": 0.0,
+      "fields": [
+        "id",
+        "soil_class",
+        "name",
+        "vs30_range",
+        "vs30_median",
+        "cell_count",
+        "liq_prob_median",
+        "color",
+        "source"
+      ],
+      "class_summary": {
+        "raw_value_counts": {
+          "ZE": 1,
+          "ZD": 1,
+          "ZC": 1,
+          "ZB": 1
+        },
+        "in_file_source": [
+          "AFAD MASW Vs30 (06.08.2026) → vs30_idw_100m → 150 m hücre merkezi; TBDY 2018 Tablo 16.1"
+        ]
+      },
+      "coverage": {
+        "district": {
+          "total_len_km": 650.423523,
+          "covered_len_km": 650.423523,
+          "coverage_len_pct": 100.0,
+          "n_streets_touched": 11772,
+          "n_streets_total": 11772
+        },
+        "core": {
+          "total_len_km": 177.747853,
+          "covered_len_km": 177.747853,
+          "coverage_len_pct": 100.0,
+          "n_streets_touched": 2438,
+          "n_streets_total": 2438
+        },
+        "belt": {
+          "total_len_km": 472.675671,
+          "covered_len_km": 472.675671,
+          "coverage_len_pct": 100.0,
+          "n_streets_touched": 9334,
+          "n_streets_total": 9334
+        }
+      },
+      "class_length_by_level": {
+        "district": {
+          "ZB": {
+            "len_km": 53.952304,
+            "share_of_level_len_pct": 8.29495
+          },
+          "ZC": {
+            "len_km": 410.347807,
+            "share_of_level_len_pct": 63.089325
+          },
+          "ZD": {
+            "len_km": 183.562493,
+            "share_of_level_len_pct": 28.221995
+          },
+          "ZE": {
+            "len_km": 2.560919,
+            "share_of_level_len_pct": 0.393731
+          }
+        },
+        "core": {
+          "ZB": {
+            "len_km": 0.0,
+            "share_of_level_len_pct": 0.0
+          },
+          "ZC": {
+            "len_km": 22.230174,
+            "share_of_level_len_pct": 12.506578
+          },
+          "ZD": {
+            "len_km": 152.95676,
+            "share_of_level_len_pct": 86.052662
+          },
+          "ZE": {
+            "len_km": 2.560919,
+            "share_of_level_len_pct": 1.440759
+          }
+        },
+        "belt": {
+          "ZB": {
+            "len_km": 53.952304,
+            "share_of_level_len_pct": 11.414233
+          },
+          "ZC": {
+            "len_km": 388.117633,
+            "share_of_level_len_pct": 82.11077
+          },
+          "ZD": {
+            "len_km": 30.605733,
+            "share_of_level_len_pct": 6.474996
+          },
+          "ZE": {
+            "len_km": 0.0,
+            "share_of_level_len_pct": 0.0
+          }
+        }
+      }
+    },
+    "soil_liquefaction": {
+      "file": "soil_liquefaction.geojson",
+      "original_crs": "EPSG:4326",
+      "analysis_crs": "EPSG:5253",
+      "n_features_total": 134,
+      "n_polygons_in_konak_bbox": 8,
+      "geom_types_raw": {
+        "Polygon": 134
+      },
+      "n_invalid_geoms_raw": 0,
+      "self_overlap_in_bbox_m2": 0.0,
+      "fields": [
+        "class_id",
+        "area_m2",
+        "area_ha",
+        "name",
+        "soil_class",
+        "soil_class_name",
+        "vs30_range",
+        "vs30_nominal",
+        "liquefaction_risk",
+        "amplification_factor",
+        "groundwater_depth_m",
+        "geotech_note",
+        "color",
+        "id",
+        "vs30"
+      ],
+      "class_summary": {
+        "raw_value_counts": {
+          "Yok (Sağlam Kaya)": 51,
+          "Yüksek": 42,
+          "Düşük": 35,
+          "Kritik / Çok Yüksek": 6
+        }
+      },
+      "coverage": {
+        "district": {
+          "total_len_km": 650.423523,
+          "covered_len_km": 650.254051,
+          "coverage_len_pct": 99.973944,
+          "n_streets_touched": 11772,
+          "n_streets_total": 11772
+        },
+        "core": {
+          "total_len_km": 177.747853,
+          "covered_len_km": 177.747853,
+          "coverage_len_pct": 100.0,
+          "n_streets_touched": 2438,
+          "n_streets_total": 2438
+        },
+        "belt": {
+          "total_len_km": 472.675671,
+          "covered_len_km": 472.506198,
+          "coverage_len_pct": 99.964146,
+          "n_streets_touched": 9334,
+          "n_streets_total": 9334
+        }
+      },
+      "class_length_by_level": {
+        "district": {
+          "high": {
+            "len_km": 137.752072,
+            "share_of_level_len_pct": 21.178827
+          },
+          "low": {
+            "len_km": 512.501979,
+            "share_of_level_len_pct": 78.795117
+          }
+        },
+        "core": {
+          "high": {
+            "len_km": 134.441627,
+            "share_of_level_len_pct": 75.636147
+          },
+          "low": {
+            "len_km": 43.306226,
+            "share_of_level_len_pct": 24.363853
+          }
+        },
+        "belt": {
+          "high": {
+            "len_km": 3.310445,
+            "share_of_level_len_pct": 0.700363
+          },
+          "low": {
+            "len_km": 469.195753,
+            "share_of_level_len_pct": 99.263783
+          }
+        }
+      }
+    },
+    "landslide_hazard_zones": {
+      "file": "landslide_hazard_zones.geojson",
+      "original_crs": "EPSG:4326",
+      "analysis_crs": "EPSG:5253",
+      "n_features_total": 51,
+      "n_polygons_in_konak_bbox": 4,
+      "geom_types_raw": {
+        "Polygon": 50,
+        "MultiPolygon": 1
+      },
+      "n_invalid_geoms_raw": 0,
+      "self_overlap_in_bbox_m2": 0.0,
+      "fields": [
+        "AREA",
+        "PERIMETER",
+        "LAMB_25_",
+        "LAMB_25_ID",
+        "PAFTA25",
+        "PAFTA50",
+        "PAFTA100",
+        "ADI",
+        "TIP",
+        "layer",
+        "path",
+        "tehlike_turu"
+      ],
+      "class_summary": {
+        "raw_value_counts": {
+          "Aktif / Potansiyel Heyelan Alanı": 51
+        }
+      },
+      "coverage": {
+        "district": {
+          "total_len_km": 650.423523,
+          "covered_len_km": 2.9044,
+          "coverage_len_pct": 0.44654,
+          "n_streets_touched": 87,
+          "n_streets_total": 11772
+        },
+        "core": {
+          "total_len_km": 177.747853,
+          "covered_len_km": 0.0,
+          "coverage_len_pct": 0.0,
+          "n_streets_touched": 0,
+          "n_streets_total": 2438
+        },
+        "belt": {
+          "total_len_km": 472.675671,
+          "covered_len_km": 2.9044,
+          "coverage_len_pct": 0.614459,
+          "n_streets_touched": 87,
+          "n_streets_total": 9334
+        }
+      },
+      "class_length_by_level": {
+        "district": {
+          "Aktif / Potansiyel Heyelan Alanı": {
+            "len_km": 2.9044,
+            "share_of_level_len_pct": 0.44654
+          }
+        },
+        "core": {
+          "Aktif / Potansiyel Heyelan Alanı": {
+            "len_km": 0.0,
+            "share_of_level_len_pct": 0.0
+          }
+        },
+        "belt": {
+          "Aktif / Potansiyel Heyelan Alanı": {
+            "len_km": 2.9044,
+            "share_of_level_len_pct": 0.614459
+          }
+        }
+      }
+    },
+    "debris_flow_rockfall_zones": {
+      "file": "debris_flow_rockfall_zones.geojson",
+      "original_crs": "EPSG:4326",
+      "analysis_crs": "EPSG:5253",
+      "n_features_total": 179,
+      "n_polygons_in_konak_bbox": 33,
+      "geom_types_raw": {
+        "Polygon": 179
+      },
+      "n_invalid_geoms_raw": 0,
+      "self_overlap_in_bbox_m2": 1003304.841443,
+      "fields": [
+        "ADI",
+        "OBJECTID",
+        "TIP",
+        "layer",
+        "path",
+        "tehlike_turu"
+      ],
+      "class_summary": {
+        "raw_value_counts": {
+          "Moloz Akması / Kaya Düşmesi Riski": 179
+        }
+      },
+      "coverage": {
+        "district": {
+          "total_len_km": 650.423523,
+          "covered_len_km": 193.676647,
+          "coverage_len_pct": 29.777005,
+          "n_streets_touched": 3906,
+          "n_streets_total": 11772
+        },
+        "core": {
+          "total_len_km": 177.747853,
+          "covered_len_km": 100.797028,
+          "coverage_len_pct": 56.707874,
+          "n_streets_touched": 1538,
+          "n_streets_total": 2438
+        },
+        "belt": {
+          "total_len_km": 472.675671,
+          "covered_len_km": 92.879619,
+          "coverage_len_pct": 19.649757,
+          "n_streets_touched": 2368,
+          "n_streets_total": 9334
+        }
+      },
+      "class_length_by_level": {
+        "district": {
+          "Moloz Akması / Kaya Düşmesi Riski": {
+            "len_km": 193.676647,
+            "share_of_level_len_pct": 29.777005
+          }
+        },
+        "core": {
+          "Moloz Akması / Kaya Düşmesi Riski": {
+            "len_km": 100.797028,
+            "share_of_level_len_pct": 56.707874
+          }
+        },
+        "belt": {
+          "Moloz Akması / Kaya Düşmesi Riski": {
+            "len_km": 92.879619,
+            "share_of_level_len_pct": 19.649757
+          }
+        }
+      },
+      "audit_status": "EXCLUDED_MISLABELLED_SETTLEMENT_POLYGONS",
+      "audit_evidence": {
+        "layer_prefix": "selMR_* (Merkez / settlement polygons from MTA 1:25k sheets)",
+        "konak_bbox_tip_counts": {
+          "14": 28,
+          "12": 2,
+          "13": 1,
+          "11": 1,
+          "114": 1
+        },
+        "sample_adi_in_konak": [
+          "ALAM?RA",
+          "BUCA",
+          "ET?LER",
+          "G?LTEPE K?Y?",
+          "G?NEY",
+          "G?R?E?ME",
+          "H?LAL",
+          "HALKAPINAR",
+          "K?LT?R",
+          "MERS?NL?",
+          "PERAHLI",
+          "TEPEC?K"
+        ]
+      }
+    }
+  },
+  "tbdy_vs_liq_majority_crosstab": {
+    "ZB": {
+      "high": 0,
+      "low": 1098
+    },
+    "ZC": {
+      "high": 218,
+      "low": 7834
+    },
+    "ZD": {
+      "high": 1518,
+      "low": 1084
+    },
+    "ZE": {
+      "high": 20,
+      "low": 0
+    }
+  },
+  "h_distribution": {
+    "district": {
+      "n_streets": 11772,
+      "len_km": 650.423523,
+      "by_H": {
+        "1": {
+          "label": "low",
+          "n": 8932,
+          "share_n_pct": 75.874958,
+          "len_km": 451.924198,
+          "share_len_pct": 69.481527,
+          "mean_KE_ni": 2.718772,
+          "mean_A_ni": 2.83938,
+          "mean_B_ni": 2.546076,
+          "mean_vs30_lw": 571.074935,
+          "mean_slope_pct": 5.430218,
+          "mean_n_ca_all": 3.420622
+        },
+        "2": {
+          "label": "moderate",
+          "n": 1084,
+          "share_n_pct": 9.208291,
+          "len_km": 61.424397,
+          "share_len_pct": 9.443754,
+          "mean_KE_ni": 2.830196,
+          "mean_A_ni": 2.833739,
+          "mean_B_ni": 2.817332,
+          "mean_vs30_lw": 282.411767,
+          "mean_slope_pct": 2.07107,
+          "mean_n_ca_all": 2.642989
+        },
+        "3": {
+          "label": "high",
+          "n": 1756,
+          "share_n_pct": 14.916752,
+          "len_km": 137.074929,
+          "share_len_pct": 21.074719,
+          "mean_KE_ni": 2.961433,
+          "mean_A_ni": 3.05634,
+          "mean_B_ni": 2.834435,
+          "mean_vs30_lw": 308.329261,
+          "mean_slope_pct": 1.764358,
+          "mean_n_ca_all": 1.126993
+        }
+      },
+      "slope_hazard_landslide": {
+        "n": 87,
+        "share_n_pct": 0.739042,
+        "len_km": 5.122871,
+        "share_len_pct": 0.787621
+      }
+    },
+    "core": {
+      "n_streets": 2438,
+      "len_km": 177.747853,
+      "by_H": {
+        "1": {
+          "label": "low",
+          "n": 173,
+          "share_n_pct": 7.09598,
+          "len_km": 11.198094,
+          "share_len_pct": 6.299988,
+          "mean_KE_ni": 2.891088,
+          "mean_A_ni": 2.935473,
+          "mean_B_ni": 2.826036,
+          "mean_vs30_lw": 525.776842,
+          "mean_slope_pct": 1.735029,
+          "mean_n_ca_all": 1.144509
+        },
+        "2": {
+          "label": "moderate",
+          "n": 527,
+          "share_n_pct": 21.616079,
+          "len_km": 31.956275,
+          "share_len_pct": 17.978431,
+          "mean_KE_ni": 2.970348,
+          "mean_A_ni": 2.986308,
+          "mean_B_ni": 2.949253,
+          "mean_vs30_lw": 280.10146,
+          "mean_slope_pct": 1.570968,
+          "mean_n_ca_all": 1.028463
+        },
+        "3": {
+          "label": "high",
+          "n": 1738,
+          "share_n_pct": 71.287941,
+          "len_km": 134.593483,
+          "share_len_pct": 75.72158,
+          "mean_KE_ni": 2.95343,
+          "mean_A_ni": 3.049846,
+          "mean_B_ni": 2.827897,
+          "mean_vs30_lw": 307.770383,
+          "mean_slope_pct": 1.775744,
+          "mean_n_ca_all": 1.138665
+        }
+      },
+      "slope_hazard_landslide": {
+        "n": 0,
+        "share_n_pct": 0.0,
+        "len_km": 0.0,
+        "share_len_pct": 0.0
+      }
+    },
+    "belt": {
+      "n_streets": 9334,
+      "len_km": 472.675671,
+      "by_H": {
+        "1": {
+          "label": "low",
+          "n": 8759,
+          "share_n_pct": 93.839726,
+          "len_km": 440.726103,
+          "share_len_pct": 93.2407,
+          "mean_KE_ni": 2.715368,
+          "mean_A_ni": 2.83752,
+          "mean_B_ni": 2.540546,
+          "mean_vs30_lw": 571.969623,
+          "mean_slope_pct": 5.503261,
+          "mean_n_ca_all": 3.465578
+        },
+        "2": {
+          "label": "moderate",
+          "n": 557,
+          "share_n_pct": 5.967431,
+          "len_km": 29.468122,
+          "share_len_pct": 6.234322,
+          "mean_KE_ni": 2.697593,
+          "mean_A_ni": 2.701788,
+          "mean_B_ni": 2.692517,
+          "mean_vs30_lw": 284.597641,
+          "mean_slope_pct": 2.544237,
+          "mean_n_ca_all": 4.170557
+        },
+        "3": {
+          "label": "high",
+          "n": 18,
+          "share_n_pct": 0.192843,
+          "len_km": 2.481446,
+          "share_len_pct": 0.524978,
+          "mean_KE_ni": 3.734184,
+          "mean_A_ni": 4.367388,
+          "mean_B_ni": 3.465704,
+          "mean_vs30_lw": 362.292061,
+          "mean_slope_pct": 0.607647,
+          "mean_n_ca_all": 0.0
+        }
+      },
+      "slope_hazard_landslide": {
+        "n": 87,
+        "share_n_pct": 0.932076,
+        "len_km": 5.122871,
+        "share_len_pct": 1.083803
+      }
+    }
+  },
+  "associations": {
+    "district": {
+      "H_vs_KE_ni": {
+        "n": 11772,
+        "n_nbhd": 113,
+        "rho": 0.260326,
+        "p_naive": 1.242883e-181,
+        "ci_low": 0.102225,
+        "ci_high": 0.387597,
+        "p_boot": 0.0005,
+        "n_boot_valid": 2000
+      },
+      "H_vs_A_ni": {
+        "n": 11451,
+        "n_nbhd": 113,
+        "rho": 0.095698,
+        "p_naive": 1.034532e-24,
+        "ci_low": -0.09376,
+        "ci_high": 0.269689,
+        "p_boot": 0.303,
+        "n_boot_valid": 2000
+      },
+      "H_vs_B_ni": {
+        "n": 11772,
+        "n_nbhd": 113,
+        "rho": 0.299082,
+        "p_naive": 7.817193e-242,
+        "ci_low": 0.213344,
+        "ci_high": 0.366117,
+        "p_boot": 0.0005,
+        "n_boot_valid": 2000
+      },
+      "H_vs_n_ca_all": {
+        "n": 11772,
+        "n_nbhd": 113,
+        "rho": -0.211462,
+        "p_naive": 4.166816e-119,
+        "ci_low": -0.318852,
+        "ci_high": -0.082524,
+        "p_boot": 0.0005,
+        "n_boot_valid": 2000
+      },
+      "vs30_lw_median_vs_KE_ni": {
+        "n": 11772,
+        "n_nbhd": 113,
+        "rho": -0.221924,
+        "p_naive": 2.749845e-131,
+        "ci_low": -0.346295,
+        "ci_high": -0.071473,
+        "p_boot": 0.002,
+        "n_boot_valid": 2000
+      },
+      "vs30_lw_median_vs_n_ca_all": {
+        "n": 11772,
+        "n_nbhd": 113,
+        "rho": 0.185685,
+        "p_naive": 8.303451e-92,
+        "ci_low": 0.065976,
+        "ci_high": 0.303312,
+        "p_boot": 0.004,
+        "n_boot_valid": 2000
+      },
+      "tbdy_ord_vs_KE_ni": {
+        "n": 11772,
+        "n_nbhd": 113,
+        "rho": 0.219289,
+        "p_naive": 3.698625e-128,
+        "ci_low": 0.066849,
+        "ci_high": 0.34721,
+        "p_boot": 0.003,
+        "n_boot_valid": 2000
+      },
+      "liq_high_flag_vs_KE_ni": {
+        "n": 11772,
+        "n_nbhd": 113,
+        "rho": 0.253414,
+        "p_naive": 6.653905e-172,
+        "ci_low": 0.121631,
+        "ci_high": 0.367784,
+        "p_boot": 0.0005,
+        "n_boot_valid": 2000
+      },
+      "slope_hazard_flag_vs_KE_ni": {
+        "n": 11772,
+        "n_nbhd": 113,
+        "rho": -0.008694,
+        "p_naive": 0.3455965,
+        "ci_low": -0.072541,
+        "ci_high": 0.050031,
+        "p_boot": 0.844,
+        "n_boot_valid": 2000
+      }
+    },
+    "core": {
+      "H_vs_KE_ni": {
+        "n": 2438,
+        "n_nbhd": 13,
+        "rho": -0.007989,
+        "p_naive": 0.6933794,
+        "ci_low": -0.161554,
+        "ci_high": 0.165652,
+        "p_boot": 0.995,
+        "n_boot_valid": 2000
+      },
+      "H_vs_A_ni": {
+        "n": 2262,
+        "n_nbhd": 13,
+        "rho": 0.048167,
+        "p_naive": 0.0219677,
+        "ci_low": -0.143471,
+        "ci_high": 0.27348,
+        "p_boot": 0.546,
+        "n_boot_valid": 2000
+      },
+      "H_vs_B_ni": {
+        "n": 2438,
+        "n_nbhd": 13,
+        "rho": -0.070977,
+        "p_naive": 0.0004528169,
+        "ci_low": -0.148251,
+        "ci_high": 0.004839,
+        "p_boot": 0.072,
+        "n_boot_valid": 2000
+      },
+      "H_vs_n_ca_all": {
+        "n": 2438,
+        "n_nbhd": 13,
+        "rho": 0.036071,
+        "p_naive": 0.07496142,
+        "ci_low": -0.141044,
+        "ci_high": 0.174558,
+        "p_boot": 0.772,
+        "n_boot_valid": 2000
+      },
+      "vs30_lw_median_vs_KE_ni": {
+        "n": 2438,
+        "n_nbhd": 13,
+        "rho": -0.103472,
+        "p_naive": 3.052507e-07,
+        "ci_low": -0.263458,
+        "ci_high": 0.071928,
+        "p_boot": 0.279,
+        "n_boot_valid": 2000
+      },
+      "vs30_lw_median_vs_n_ca_all": {
+        "n": 2438,
+        "n_nbhd": 13,
+        "rho": 0.004123,
+        "p_naive": 0.8387712,
+        "ci_low": -0.110626,
+        "ci_high": 0.127111,
+        "p_boot": 0.907454,
+        "n_boot_valid": 1999
+      },
+      "tbdy_ord_vs_KE_ni": {
+        "n": 2438,
+        "n_nbhd": 13,
+        "rho": 0.106305,
+        "p_naive": 1.431714e-07,
+        "ci_low": -0.060146,
+        "ci_high": 0.259394,
+        "p_boot": 0.24,
+        "n_boot_valid": 2000
+      },
+      "liq_high_flag_vs_KE_ni": {
+        "n": 2438,
+        "n_nbhd": 13,
+        "rho": -0.01516,
+        "p_naive": 0.4543528,
+        "ci_low": -0.172215,
+        "ci_high": 0.144662,
+        "p_boot": 0.944,
+        "n_boot_valid": 2000
+      },
+      "slope_hazard_flag_vs_KE_ni": {
+        "n": 2438,
+        "rho": null,
+        "p_naive": null,
+        "ci_low": null,
+        "ci_high": null,
+        "p_boot": null,
+        "n_boot_valid": 0
+      }
+    },
+    "belt": {
+      "H_vs_KE_ni": {
+        "n": 9334,
+        "n_nbhd": 100,
+        "rho": -0.021435,
+        "p_naive": 0.03836851,
+        "ci_low": -0.113948,
+        "ci_high": 0.105077,
+        "p_boot": 0.686,
+        "n_boot_valid": 2000
+      },
+      "H_vs_A_ni": {
+        "n": 9189,
+        "n_nbhd": 100,
+        "rho": -0.106602,
+        "p_naive": 1.22532e-24,
+        "ci_low": -0.19871,
+        "ci_high": 0.013757,
+        "p_boot": 0.076,
+        "n_boot_valid": 2000
+      },
+      "H_vs_B_ni": {
+        "n": 9334,
+        "n_nbhd": 100,
+        "rho": 0.07898,
+        "p_naive": 2.149079e-14,
+        "ci_low": -0.009087,
+        "ci_high": 0.180358,
+        "p_boot": 0.087,
+        "n_boot_valid": 2000
+      },
+      "H_vs_n_ca_all": {
+        "n": 9334,
+        "n_nbhd": 100,
+        "rho": 0.034325,
+        "p_naive": 0.0009105657,
+        "ci_low": -0.102723,
+        "ci_high": 0.138255,
+        "p_boot": 0.64,
+        "n_boot_valid": 2000
+      },
+      "vs30_lw_median_vs_KE_ni": {
+        "n": 9334,
+        "n_nbhd": 100,
+        "rho": -0.004206,
+        "p_naive": 0.684517,
+        "ci_low": -0.099388,
+        "ci_high": 0.082853,
+        "p_boot": 0.91,
+        "n_boot_valid": 2000
+      },
+      "vs30_lw_median_vs_n_ca_all": {
+        "n": 9334,
+        "n_nbhd": 100,
+        "rho": 0.012325,
+        "p_naive": 0.2337926,
+        "ci_low": -0.094192,
+        "ci_high": 0.11912,
+        "p_boot": 0.819,
+        "n_boot_valid": 2000
+      },
+      "tbdy_ord_vs_KE_ni": {
+        "n": 9334,
+        "n_nbhd": 100,
+        "rho": -0.001875,
+        "p_naive": 0.856305,
+        "ci_low": -0.090435,
+        "ci_high": 0.092622,
+        "p_boot": 0.978,
+        "n_boot_valid": 2000
+      },
+      "liq_high_flag_vs_KE_ni": {
+        "n": 9334,
+        "n_nbhd": 100,
+        "rho": 0.072594,
+        "p_naive": 2.189682e-12,
+        "ci_low": 0.021802,
+        "ci_high": 0.126419,
+        "p_boot": 0.000571,
+        "n_boot_valid": 1750
+      },
+      "slope_hazard_flag_vs_KE_ni": {
+        "n": 9334,
+        "n_nbhd": 100,
+        "rho": 0.004667,
+        "p_naive": 0.6521275,
+        "ci_low": -0.068956,
+        "ci_high": 0.071563,
+        "p_boot": 0.823,
+        "n_boot_valid": 2000
+      }
+    }
+  },
+  "quadrant_x_h": {
+    "district": {
+      "Critical Axis": {
+        "n": 2499,
+        "len_km": 111.853816,
+        "by_H_n": {
+          "1": 2070,
+          "2": 197,
+          "3": 232
+        },
+        "by_H_len_km": {
+          "1": 91.594089,
+          "2": 7.825279,
+          "3": 12.434449
+        }
+      },
+      "Resilient Backbone": {
+        "n": 3387,
+        "len_km": 162.505799,
+        "by_H_n": {
+          "1": 2325,
+          "2": 391,
+          "3": 671
+        },
+        "by_H_len_km": {
+          "1": 102.858999,
+          "2": 20.217083,
+          "3": 39.429717
+        }
+      },
+      "Locally Vulnerable": {
+        "n": 3387,
+        "len_km": 180.308115,
+        "by_H_n": {
+          "1": 2879,
+          "2": 271,
+          "3": 237
+        },
+        "by_H_len_km": {
+          "1": 147.219162,
+          "2": 14.470272,
+          "3": 18.61868
+        }
+      },
+      "Secondary": {
+        "n": 2499,
+        "len_km": 195.755792,
+        "by_H_n": {
+          "1": 1658,
+          "2": 225,
+          "3": 616
+        },
+        "by_H_len_km": {
+          "1": 110.251948,
+          "2": 18.911762,
+          "3": 66.592082
+        }
+      }
+    },
+    "core": {
+      "Critical Axis": {
+        "n": 282,
+        "len_km": 14.892663,
+        "by_H_n": {
+          "1": 12,
+          "2": 38,
+          "3": 232
+        },
+        "by_H_len_km": {
+          "1": 0.7249,
+          "2": 1.733314,
+          "3": 12.434449
+        }
+      },
+      "Resilient Backbone": {
+        "n": 1002,
+        "len_km": 56.640489,
+        "by_H_n": {
+          "1": 72,
+          "2": 261,
+          "3": 669
+        },
+        "by_H_len_km": {
+          "1": 3.623475,
+          "2": 13.63169,
+          "3": 39.385324
+        }
+      },
+      "Locally Vulnerable": {
+        "n": 342,
+        "len_km": 25.042683,
+        "by_H_n": {
+          "1": 30,
+          "2": 75,
+          "3": 237
+        },
+        "by_H_len_km": {
+          "1": 1.51628,
+          "2": 4.907722,
+          "3": 18.61868
+        }
+      },
+      "Secondary": {
+        "n": 812,
+        "len_km": 81.172018,
+        "by_H_n": {
+          "1": 59,
+          "2": 153,
+          "3": 600
+        },
+        "by_H_len_km": {
+          "1": 5.333439,
+          "2": 11.683549,
+          "3": 64.15503
+        }
+      }
+    },
+    "belt": {
+      "Critical Axis": {
+        "n": 2217,
+        "len_km": 96.961153,
+        "by_H_n": {
+          "1": 2058,
+          "2": 159,
+          "3": 0
+        },
+        "by_H_len_km": {
+          "1": 90.869189,
+          "2": 6.091964,
+          "3": 0.0
+        }
+      },
+      "Resilient Backbone": {
+        "n": 2385,
+        "len_km": 105.865311,
+        "by_H_n": {
+          "1": 2253,
+          "2": 130,
+          "3": 2
+        },
+        "by_H_len_km": {
+          "1": 99.235524,
+          "2": 6.585394,
+          "3": 0.044393
+        }
+      },
+      "Locally Vulnerable": {
+        "n": 3045,
+        "len_km": 155.265432,
+        "by_H_n": {
+          "1": 2849,
+          "2": 196,
+          "3": 0
+        },
+        "by_H_len_km": {
+          "1": 145.702882,
+          "2": 9.56255,
+          "3": 0.0
+        }
+      },
+      "Secondary": {
+        "n": 1687,
+        "len_km": 114.583775,
+        "by_H_n": {
+          "1": 1599,
+          "2": 72,
+          "3": 16
+        },
+        "by_H_len_km": {
+          "1": 104.918509,
+          "2": 7.228213,
+          "3": 2.437053
+        }
+      }
+    }
+  },
+  "n_ca_all_x_h": {
+    "0": {
+      "1": 4149,
+      "2": 619,
+      "3": 1294
+    },
+    "1-3": {
+      "1": 797,
+      "2": 106,
+      "3": 200
+    },
+    "4-5": {
+      "1": 1064,
+      "2": 112,
+      "3": 113
+    },
+    "6-8": {
+      "1": 1697,
+      "2": 132,
+      "3": 137
+    },
+    "9-11": {
+      "1": 1053,
+      "2": 86,
+      "3": 12
+    },
+    "12": {
+      "1": 172,
+      "2": 29,
+      "3": 0
+    }
+  },
+  "ca_family_sets_vs_h": {
+    "ca_baseline": {
+      "n": 2499,
+      "len_km": 111.853816,
+      "h3_n": 232,
+      "h3_pct_n": 9.283713,
+      "h3_len_km": 12.434449,
+      "h3_pct_len": 11.116696,
+      "h23_n": 429,
+      "h23_pct_n": 17.166867,
+      "slope_n": 18
+    },
+    "ca_angular_majority": {
+      "n": 1983,
+      "len_km": 91.262486,
+      "h3_n": 245,
+      "h3_pct_n": 12.355018,
+      "h3_len_km": 13.67876,
+      "h3_pct_len": 14.988371,
+      "h23_n": 449,
+      "h23_pct_n": 22.642461,
+      "slope_n": 0
+    },
+    "ca_density_majority": {
+      "n": 3385,
+      "len_km": 143.096016,
+      "h3_n": 18,
+      "h3_pct_n": 0.531758,
+      "h3_len_km": 0.521449,
+      "h3_pct_len": 0.364405,
+      "h23_n": 244,
+      "h23_pct_n": 7.208272,
+      "slope_n": 44
+    },
+    "ca_both_majority": {
+      "n": 1005,
+      "len_km": 38.095441,
+      "h3_n": 11,
+      "h3_pct_n": 1.094527,
+      "h3_len_km": 0.29546,
+      "h3_pct_len": 0.775577,
+      "h23_n": 121,
+      "h23_pct_n": 12.039801,
+      "slope_n": 0
+    },
+    "ca_all12": {
+      "n": 201,
+      "len_km": 7.436199,
+      "h3_n": 0,
+      "h3_pct_n": 0.0,
+      "h3_len_km": 0.0,
+      "h3_pct_len": 0.0,
+      "h23_n": 29,
+      "h23_pct_n": 14.427861,
+      "slope_n": 0
+    }
+  },
+  "ca_vs_hazard_or": {
+    "H_eq_3_high": {
+      "district": {
+        "n_all": 11772,
+        "n_ca": 2499,
+        "n_haz": 1756,
+        "n_ca_and_haz": 232,
+        "table_2x2": {
+          "ca_haz": 232,
+          "ca_nohaz": 2267,
+          "noca_haz": 1524,
+          "noca_nohaz": 7749
+        },
+        "share_all_n_pct": 14.916752,
+        "share_ca_n_pct": 9.283713,
+        "len_all_km": 650.423523,
+        "len_ca_km": 111.853816,
+        "len_all_haz_km": 137.074929,
+        "len_ca_haz_km": 12.434449,
+        "share_all_len_pct": 21.074719,
+        "share_ca_len_pct": 11.116696,
+        "or_count": 0.520352,
+        "or_count_ci95_low": 0.449737,
+        "or_count_ci95_high": 0.602054,
+        "or_ci_haldane_applied": false,
+        "fisher_exact_p": 1.638307e-20,
+        "or_count_boot_ci95_low": 0.184111,
+        "or_count_boot_ci95_high": 1.076235,
+        "or_length": 0.415358,
+        "or_length_boot_ci95_low": 0.147135,
+        "or_length_boot_ci95_high": 0.914677,
+        "exact_union_len_all_haz_km": 137.752072,
+        "exact_union_share_all_len_pct": 21.178827,
+        "exact_union_len_ca_haz_km": 12.339475,
+        "exact_union_share_ca_len_pct": 11.031788
+      },
+      "core": {
+        "n_all": 2438,
+        "n_ca": 282,
+        "n_haz": 1738,
+        "n_ca_and_haz": 232,
+        "table_2x2": {
+          "ca_haz": 232,
+          "ca_nohaz": 50,
+          "noca_haz": 1506,
+          "noca_nohaz": 650
+        },
+        "share_all_n_pct": 71.287941,
+        "share_ca_n_pct": 82.269504,
+        "len_all_km": 177.747853,
+        "len_ca_km": 14.892663,
+        "len_all_haz_km": 134.593483,
+        "len_ca_haz_km": 12.434449,
+        "share_all_len_pct": 75.72158,
+        "share_ca_len_pct": 83.493791,
+        "or_count": 2.002656,
+        "or_count_ci95_low": 1.455475,
+        "or_count_ci95_high": 2.755548,
+        "or_ci_haldane_applied": false,
+        "fisher_exact_p": 9.258761e-06,
+        "or_count_boot_ci95_low": 0.684056,
+        "or_count_boot_ci95_high": 4.812154,
+        "or_length": 1.685135,
+        "or_length_boot_ci95_low": 0.61985,
+        "or_length_boot_ci95_high": 4.092642,
+        "exact_union_len_all_haz_km": 134.441627,
+        "exact_union_share_all_len_pct": 75.636147,
+        "exact_union_len_ca_haz_km": 12.339475,
+        "exact_union_share_ca_len_pct": 82.856071
+      },
+      "belt": {
+        "n_all": 9334,
+        "n_ca": 2217,
+        "n_haz": 18,
+        "n_ca_and_haz": 0,
+        "table_2x2": {
+          "ca_haz": 0,
+          "ca_nohaz": 2217,
+          "noca_haz": 18,
+          "noca_nohaz": 7099
+        },
+        "share_all_n_pct": 0.192843,
+        "share_ca_n_pct": 0.0,
+        "len_all_km": 472.675671,
+        "len_ca_km": 96.961153,
+        "len_all_haz_km": 2.481446,
+        "len_ca_haz_km": 0.0,
+        "share_all_len_pct": 0.524978,
+        "share_ca_len_pct": 0.0,
+        "or_count": 0.0,
+        "or_count_ci95_low": 0.005212,
+        "or_count_ci95_high": 1.436482,
+        "or_ci_haldane_applied": true,
+        "fisher_exact_p": 0.01115784,
+        "or_count_boot_ci95_low": null,
+        "or_count_boot_ci95_high": null,
+        "or_length": 0.0,
+        "or_length_boot_ci95_low": null,
+        "or_length_boot_ci95_high": null,
+        "exact_union_len_all_haz_km": 3.310445,
+        "exact_union_share_all_len_pct": 0.700363,
+        "exact_union_len_ca_haz_km": 0.0,
+        "exact_union_share_ca_len_pct": 0.0
+      }
+    },
+    "H_ge_2_mod_high": {
+      "district": {
+        "n_all": 11772,
+        "n_ca": 2499,
+        "n_haz": 2840,
+        "n_ca_and_haz": 429,
+        "table_2x2": {
+          "ca_haz": 429,
+          "ca_nohaz": 2070,
+          "noca_haz": 2411,
+          "noca_nohaz": 6862
+        },
+        "share_all_n_pct": 24.125042,
+        "share_ca_n_pct": 17.166867,
+        "len_all_km": 650.423523,
+        "len_ca_km": 111.853816,
+        "len_all_haz_km": 198.499326,
+        "len_ca_haz_km": 20.259728,
+        "share_all_len_pct": 30.518473,
+        "share_ca_len_pct": 18.112684,
+        "or_count": 0.589848,
+        "or_count_ci95_low": 0.526371,
+        "or_count_ci95_high": 0.660981,
+        "or_ci_haldane_applied": false,
+        "fisher_exact_p": 5.215087e-21,
+        "or_count_boot_ci95_low": 0.29296,
+        "or_count_boot_ci95_high": 1.04935,
+        "or_length": 0.44716,
+        "or_length_boot_ci95_low": 0.217671,
+        "or_length_boot_ci95_high": 0.817469
+      },
+      "core": {
+        "n_all": 2438,
+        "n_ca": 282,
+        "n_haz": 2265,
+        "n_ca_and_haz": 270,
+        "table_2x2": {
+          "ca_haz": 270,
+          "ca_nohaz": 12,
+          "noca_haz": 1995,
+          "noca_nohaz": 161
+        },
+        "share_all_n_pct": 92.90402,
+        "share_ca_n_pct": 95.744681,
+        "len_all_km": 177.747853,
+        "len_ca_km": 14.892663,
+        "len_all_haz_km": 166.549758,
+        "len_ca_haz_km": 14.167763,
+        "share_all_len_pct": 93.700012,
+        "share_ca_len_pct": 95.132505,
+        "or_count": 1.815789,
+        "or_count_ci95_low": 0.996404,
+        "or_count_ci95_high": 3.308992,
+        "or_ci_haldane_applied": false,
+        "fisher_exact_p": 0.04830387,
+        "or_count_boot_ci95_low": 0.775704,
+        "or_count_boot_ci95_high": 4.141031,
+        "or_length": 1.343287,
+        "or_length_boot_ci95_low": 0.471283,
+        "or_length_boot_ci95_high": 5.588603
+      },
+      "belt": {
+        "n_all": 9334,
+        "n_ca": 2217,
+        "n_haz": 575,
+        "n_ca_and_haz": 159,
+        "table_2x2": {
+          "ca_haz": 159,
+          "ca_nohaz": 2058,
+          "noca_haz": 416,
+          "noca_nohaz": 6701
+        },
+        "share_all_n_pct": 6.160274,
+        "share_ca_n_pct": 7.171854,
+        "len_all_km": 472.675671,
+        "len_ca_km": 96.961153,
+        "len_all_haz_km": 31.949567,
+        "len_ca_haz_km": 6.091964,
+        "share_all_len_pct": 6.7593,
+        "share_ca_len_pct": 6.282892,
+        "or_count": 1.244509,
+        "or_count_ci95_low": 1.029876,
+        "or_count_ci95_high": 1.503873,
+        "or_ci_haldane_applied": false,
+        "fisher_exact_p": 0.02595152,
+        "or_count_boot_ci95_low": 0.332083,
+        "or_count_boot_ci95_high": 1.91943,
+        "or_length": 0.907074,
+        "or_length_boot_ci95_low": 0.217636,
+        "or_length_boot_ci95_high": 1.485846
+      }
+    },
+    "H_eq_3_or_landslide": {
+      "district": {
+        "n_all": 11772,
+        "n_ca": 2499,
+        "n_haz": 1843,
+        "n_ca_and_haz": 250,
+        "table_2x2": {
+          "ca_haz": 250,
+          "ca_nohaz": 2249,
+          "noca_haz": 1593,
+          "noca_nohaz": 7680
+        },
+        "share_all_n_pct": 15.655793,
+        "share_ca_n_pct": 10.004002,
+        "len_all_km": 650.423523,
+        "len_ca_km": 111.853816,
+        "len_all_haz_km": 142.1978,
+        "len_ca_haz_km": 13.090403,
+        "share_all_len_pct": 21.86234,
+        "share_ca_len_pct": 11.703135,
+        "or_count": 0.535915,
+        "or_count_ci95_low": 0.465263,
+        "or_count_ci95_high": 0.617296,
+        "or_ci_haldane_applied": false,
+        "fisher_exact_p": 7.124187e-20,
+        "or_count_boot_ci95_low": 0.212616,
+        "or_count_boot_ci95_high": 1.088926,
+        "or_length": 0.420358,
+        "or_length_boot_ci95_low": 0.160724,
+        "or_length_boot_ci95_high": 0.910295
+      },
+      "core": {
+        "n_all": 2438,
+        "n_ca": 282,
+        "n_haz": 1738,
+        "n_ca_and_haz": 232,
+        "table_2x2": {
+          "ca_haz": 232,
+          "ca_nohaz": 50,
+          "noca_haz": 1506,
+          "noca_nohaz": 650
+        },
+        "share_all_n_pct": 71.287941,
+        "share_ca_n_pct": 82.269504,
+        "len_all_km": 177.747853,
+        "len_ca_km": 14.892663,
+        "len_all_haz_km": 134.593483,
+        "len_ca_haz_km": 12.434449,
+        "share_all_len_pct": 75.72158,
+        "share_ca_len_pct": 83.493791,
+        "or_count": 2.002656,
+        "or_count_ci95_low": 1.455475,
+        "or_count_ci95_high": 2.755548,
+        "or_ci_haldane_applied": false,
+        "fisher_exact_p": 9.258761e-06,
+        "or_count_boot_ci95_low": 0.698544,
+        "or_count_boot_ci95_high": 5.384178,
+        "or_length": 1.685135,
+        "or_length_boot_ci95_low": 0.612668,
+        "or_length_boot_ci95_high": 4.476928
+      },
+      "belt": {
+        "n_all": 9334,
+        "n_ca": 2217,
+        "n_haz": 105,
+        "n_ca_and_haz": 18,
+        "table_2x2": {
+          "ca_haz": 18,
+          "ca_nohaz": 2199,
+          "noca_haz": 87,
+          "noca_nohaz": 7030
+        },
+        "share_all_n_pct": 1.12492,
+        "share_ca_n_pct": 0.811908,
+        "len_all_km": 472.675671,
+        "len_ca_km": 96.961153,
+        "len_all_haz_km": 7.604317,
+        "len_ca_haz_km": 0.655954,
+        "share_all_len_pct": 1.608781,
+        "share_ca_len_pct": 0.676512,
+        "or_count": 0.661429,
+        "or_count_ci95_low": 0.397274,
+        "or_count_ci95_high": 1.101226,
+        "or_ci_haldane_applied": false,
+        "fisher_exact_p": 0.1330136,
+        "or_count_boot_ci95_low": 0.169416,
+        "or_count_boot_ci95_high": 1.467718,
+        "or_length": 0.361487,
+        "or_length_boot_ci95_low": 0.07475,
+        "or_length_boot_ci95_high": 1.330775
+      }
+    }
+  },
+  "hazard_conditioned_screening": {
+    "primary_CA_and_H3": {
+      "district": {
+        "n_priority": 232,
+        "share_of_all_streets_pct": 1.970778,
+        "len_priority_km": 12.434449,
+        "share_of_all_len_pct": 1.911746,
+        "baseline_ca_n": 2499,
+        "baseline_ca_len_km": 111.853816,
+        "retained_of_ca_n_pct": 9.283713,
+        "dropped_of_ca_n_pct": 90.716287,
+        "retained_of_ca_len_pct": 11.116696,
+        "dropped_of_ca_len_pct": 88.883304,
+        "jaccard_vs_ca_n": 0.092837,
+        "jaccard_vs_ca_len": 0.111167
+      },
+      "core": {
+        "n_priority": 232,
+        "share_of_all_streets_pct": 9.515997,
+        "len_priority_km": 12.434449,
+        "share_of_all_len_pct": 6.995555,
+        "baseline_ca_n": 282,
+        "baseline_ca_len_km": 14.892663,
+        "retained_of_ca_n_pct": 82.269504,
+        "dropped_of_ca_n_pct": 17.730496,
+        "retained_of_ca_len_pct": 83.493791,
+        "dropped_of_ca_len_pct": 16.506209,
+        "jaccard_vs_ca_n": 0.822695,
+        "jaccard_vs_ca_len": 0.834938
+      },
+      "belt": {
+        "n_priority": 0,
+        "share_of_all_streets_pct": 0.0,
+        "len_priority_km": 0.0,
+        "share_of_all_len_pct": 0.0,
+        "baseline_ca_n": 2217,
+        "baseline_ca_len_km": 96.961153,
+        "retained_of_ca_n_pct": 0.0,
+        "dropped_of_ca_n_pct": 100.0,
+        "retained_of_ca_len_pct": 0.0,
+        "dropped_of_ca_len_pct": 100.0,
+        "jaccard_vs_ca_n": 0.0,
+        "jaccard_vs_ca_len": 0.0
+      },
+      "core_share_of_tier_n_pct": 100.0,
+      "core_share_of_tier_len_pct": 100.0
+    },
+    "sensitivity_CA_and_H23": {
+      "district": {
+        "n_priority": 429,
+        "share_of_all_streets_pct": 3.644241,
+        "len_priority_km": 20.259728,
+        "share_of_all_len_pct": 3.114852,
+        "baseline_ca_n": 2499,
+        "baseline_ca_len_km": 111.853816,
+        "retained_of_ca_n_pct": 17.166867,
+        "dropped_of_ca_n_pct": 82.833133,
+        "retained_of_ca_len_pct": 18.112684,
+        "dropped_of_ca_len_pct": 81.887316,
+        "jaccard_vs_ca_n": 0.171669,
+        "jaccard_vs_ca_len": 0.181127
+      },
+      "core": {
+        "n_priority": 270,
+        "share_of_all_streets_pct": 11.074651,
+        "len_priority_km": 14.167763,
+        "share_of_all_len_pct": 7.970709,
+        "baseline_ca_n": 282,
+        "baseline_ca_len_km": 14.892663,
+        "retained_of_ca_n_pct": 95.744681,
+        "dropped_of_ca_n_pct": 4.255319,
+        "retained_of_ca_len_pct": 95.132505,
+        "dropped_of_ca_len_pct": 4.867495,
+        "jaccard_vs_ca_n": 0.957447,
+        "jaccard_vs_ca_len": 0.951325
+      },
+      "belt": {
+        "n_priority": 159,
+        "share_of_all_streets_pct": 1.70345,
+        "len_priority_km": 6.091964,
+        "share_of_all_len_pct": 1.288825,
+        "baseline_ca_n": 2217,
+        "baseline_ca_len_km": 96.961153,
+        "retained_of_ca_n_pct": 7.171854,
+        "dropped_of_ca_n_pct": 92.828146,
+        "retained_of_ca_len_pct": 6.282892,
+        "dropped_of_ca_len_pct": 93.717108,
+        "jaccard_vs_ca_n": 0.071719,
+        "jaccard_vs_ca_len": 0.062829
+      },
+      "core_share_of_tier_n_pct": 62.937063,
+      "core_share_of_tier_len_pct": 69.93067
+    },
+    "sensitivity_CA_and_H3_or_landslide": {
+      "district": {
+        "n_priority": 250,
+        "share_of_all_streets_pct": 2.123683,
+        "len_priority_km": 13.090403,
+        "share_of_all_len_pct": 2.012597,
+        "baseline_ca_n": 2499,
+        "baseline_ca_len_km": 111.853816,
+        "retained_of_ca_n_pct": 10.004002,
+        "dropped_of_ca_n_pct": 89.995998,
+        "retained_of_ca_len_pct": 11.703135,
+        "dropped_of_ca_len_pct": 88.296865,
+        "jaccard_vs_ca_n": 0.10004,
+        "jaccard_vs_ca_len": 0.117031
+      },
+      "core": {
+        "n_priority": 232,
+        "share_of_all_streets_pct": 9.515997,
+        "len_priority_km": 12.434449,
+        "share_of_all_len_pct": 6.995555,
+        "baseline_ca_n": 282,
+        "baseline_ca_len_km": 14.892663,
+        "retained_of_ca_n_pct": 82.269504,
+        "dropped_of_ca_n_pct": 17.730496,
+        "retained_of_ca_len_pct": 83.493791,
+        "dropped_of_ca_len_pct": 16.506209,
+        "jaccard_vs_ca_n": 0.822695,
+        "jaccard_vs_ca_len": 0.834938
+      },
+      "belt": {
+        "n_priority": 18,
+        "share_of_all_streets_pct": 0.192843,
+        "len_priority_km": 0.655954,
+        "share_of_all_len_pct": 0.138775,
+        "baseline_ca_n": 2217,
+        "baseline_ca_len_km": 96.961153,
+        "retained_of_ca_n_pct": 0.811908,
+        "dropped_of_ca_n_pct": 99.188092,
+        "retained_of_ca_len_pct": 0.676512,
+        "dropped_of_ca_len_pct": 99.323488,
+        "jaccard_vs_ca_n": 0.008119,
+        "jaccard_vs_ca_len": 0.006765
+      },
+      "core_share_of_tier_n_pct": 92.8,
+      "core_share_of_tier_len_pct": 94.989048
+    }
+  },
+  "priority_ca_h3_neighbourhoods": [
+    {
+      "level": "core",
+      "nbhd": "alsancak",
+      "n": 106,
+      "len_km": 5.123688
+    },
+    {
+      "level": "core",
+      "nbhd": "kahramanlar",
+      "n": 28,
+      "len_km": 1.836222
+    },
+    {
+      "level": "core",
+      "nbhd": "kultur",
+      "n": 24,
+      "len_km": 1.208926
+    },
+    {
+      "level": "core",
+      "nbhd": "mimar sinan",
+      "n": 21,
+      "len_km": 1.172941
+    },
+    {
+      "level": "core",
+      "nbhd": "ismet kaptan",
+      "n": 11,
+      "len_km": 0.822595
+    },
+    {
+      "level": "core",
+      "nbhd": "yenisehir",
+      "n": 15,
+      "len_km": 0.510707
+    },
+    {
+      "level": "core",
+      "nbhd": "umurbey",
+      "n": 7,
+      "len_km": 0.419152
+    },
+    {
+      "level": "core",
+      "nbhd": "halkapinar",
+      "n": 4,
+      "len_km": 0.345449
+    },
+    {
+      "level": "core",
+      "nbhd": "cinarli",
+      "n": 4,
+      "len_km": 0.313941
+    },
+    {
+      "level": "core",
+      "nbhd": "hilal",
+      "n": 5,
+      "len_km": 0.264101
+    },
+    {
+      "level": "core",
+      "nbhd": "mersinli",
+      "n": 3,
+      "len_km": 0.24043
+    },
+    {
+      "level": "core",
+      "nbhd": "akdeniz",
+      "n": 4,
+      "len_km": 0.176296
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "overpass_url": "https://overpass-api.de/api/interpreter",
+  "buffer_m": 3000.0,
+  "dedup_dist_m": 150.0,
+  "query_bbox_swne_wgs84": [
+    38.36401,
+    27.032505,
+    38.479821,
+    27.225791
+  ],
+  "raw_elements_total": 55,
+  "skipped_no_coord": 0,
+  "skipped_excluded_tag": 0,
+  "skipped_outside_3km_buffer": 14,
+  "before_dedup_in_buffer": 41,
+  "duplicates_removed": 0,
+  "duplicate_pairs": [],
+  "after_dedup_total": 41,
+  "hospital": {
+    "total": 37,
+    "in_konak": 20,
+    "in_buffer_3km": 17,
+    "emergency_yes_count": 19,
+    "unnamed_count": 0,
+    "names_in_konak": [
+      {
+        "name": "Alsancak Nevvar - Salih İşgören Devlet Hastanesi",
+        "osm_uid": "way/865968487",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "Behçet Uz Çocuk Hastanesi",
+        "osm_uid": "relation/20019813",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "Bornova Ağız ve Diş Sağlığı Merkezi (Çınarlı)",
+        "osm_uid": "way/1355414823",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "Dr. Suat Seren Göğüs Hastalıkları Hastanesi",
+        "osm_uid": "way/37372193",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "Egepol Hastanesi",
+        "osm_uid": "way/1136429963",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "Emot Hastanesi",
+        "osm_uid": "way/866464654",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "Eşrefpaşa Hastanesi",
+        "osm_uid": "way/37372194",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "Gazi Hastanesi",
+        "osm_uid": "way/1454956920",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "Kaşkaloğlu Göz Hastanesi",
+        "osm_uid": "node/2824451871",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "Medicana İnternational İzmir Hastanesi",
+        "osm_uid": "way/703795069",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "Tepecik Eğitim ve Araştırma Hastanesi",
+        "osm_uid": "relation/19127242",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "ozel kent",
+        "osm_uid": "node/5287381414",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "Çınarlı Kadın Doğum Hastanesi",
+        "osm_uid": "node/7616571017",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "Özel Ege Şehir Hastanesi",
+        "osm_uid": "way/1462541775",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "Özel Gözde İzmir Hastanesi",
+        "osm_uid": "way/1462541776",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "Özel Karataş Hastanesi",
+        "osm_uid": "way/404401512",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "Özel Medical Park İzmir Hastanesi",
+        "osm_uid": "way/868433525",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "Özel İzmir Ege Laboratuarı",
+        "osm_uid": "way/868433518",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "İzmir Atatürk Eğitim ve Araştırma Hastanesi Hatay Hizmet Binası",
+        "osm_uid": "way/208798132",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "İzmir Eğitim Diş Hastanesi",
+        "osm_uid": "way/866404052",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 0.0
+      }
+    ],
+    "names_in_buffer_3km": [
+      {
+        "name": "Metropol Tıp Merkezi",
+        "osm_uid": "node/9824778153",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 41.55
+      },
+      {
+        "name": "İzmir Atatürk Eğitim ve Araştırma Hastanesi",
+        "osm_uid": "way/148472314",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 481.06
+      },
+      {
+        "name": "Özel Kent Bayraklı Tıp Merkezi",
+        "osm_uid": "way/865527944",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 808.17
+      },
+      {
+        "name": "Yedigün Tıp Merkezi Çamdibi Şubesi",
+        "osm_uid": "node/10914275739",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 1027.2
+      },
+      {
+        "name": "Buca Tıp Merkezi",
+        "osm_uid": "way/280115801",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 1275.82
+      },
+      {
+        "name": "Central Hospital",
+        "osm_uid": "way/37930091",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 1394.91
+      },
+      {
+        "name": "Tınaztepe Galen Hastanesi",
+        "osm_uid": "way/865641866",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 1954.93
+      },
+      {
+        "name": "Özel EntoKBB Cerrahi Tıp Merkezi",
+        "osm_uid": "node/4142446089",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 2004.08
+      },
+      {
+        "name": "İzmir Alsancak Ağız ve Diş Sağlığı Merkezine Bağlı Bayraklı Ağız ve Diş Sağlığı Polikliniği",
+        "osm_uid": "node/12231153601",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 2135.93
+      },
+      {
+        "name": "Buca Seyfi Demirsoy Eğitim ve Araştırma Hastanesi",
+        "osm_uid": "way/684869042",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 2187.3
+      },
+      {
+        "name": "Alfa Tıp Merkezi",
+        "osm_uid": "way/866159556",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 2217.77
+      },
+      {
+        "name": "Ento KBB Tıp Merkezi",
+        "osm_uid": "way/866159555",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 2241.97
+      },
+      {
+        "name": "Tepecik Eğitim ve Araştırma Hastanesi Bornova Ek Binası",
+        "osm_uid": "way/865810581",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 2250.04
+      },
+      {
+        "name": "Ege Üniversitesi Hastanesi",
+        "osm_uid": "way/37190471",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 2774.94
+      },
+      {
+        "name": "İzmir Amerikan Hastanesi",
+        "osm_uid": "way/1519793873",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 2918.66
+      },
+      {
+        "name": "Yedigün Tıp Merkezi",
+        "osm_uid": "way/1461486562",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 2959.79
+      },
+      {
+        "name": "Ege Üniversitesi Çocuk Hastanesi",
+        "osm_uid": "way/571455306",
+        "emergency_yes": 1,
+        "dist_to_konak_m": 2966.29
+      }
+    ]
+  },
+  "fire_station": {
+    "total": 4,
+    "in_konak": 2,
+    "in_buffer_3km": 2,
+    "emergency_yes_count": 0,
+    "unnamed_count": 1,
+    "names_in_konak": [
+      {
+        "name": "(unnamed node/10273745362)",
+        "osm_uid": "node/10273745362",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 0.0
+      },
+      {
+        "name": "İBB İtfaiye Daire Başkanlığı - AKS112",
+        "osm_uid": "way/752850763",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 0.0
+      }
+    ],
+    "names_in_buffer_3km": [
+      {
+        "name": "Yeşilyurt İtfaiye",
+        "osm_uid": "node/1005676409",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 61.92
+      },
+      {
+        "name": "Naldöken İtfaiye",
+        "osm_uid": "node/4589081799",
+        "emergency_yes": 0,
+        "dist_to_konak_m": 2465.61
+      }
+    ]
+  }
+}

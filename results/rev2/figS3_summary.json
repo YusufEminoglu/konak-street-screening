@@ -1,0 +1,118 @@
+{
+  "files": {
+    "png": "D:\\TubitakDeprem\\11_manuscripts\\03_screening_critical_district\\figures\\nh\\supp\\figS3_index_variants.png",
+    "pdf": "D:\\TubitakDeprem\\11_manuscripts\\03_screening_critical_district\\figures\\nh\\supp\\figS3_index_variants.pdf",
+    "png_mb": 4.041,
+    "pdf_mb": 2.477
+  },
+  "variants": {
+    "V0": {
+      "ca_n": 2499,
+      "rho_vs_V0": 1.0,
+      "ret_vs_V0_pct": 100.0,
+      "jaccard_vs_V0": 1.0
+    },
+    "V1": {
+      "ca_n": 2434,
+      "rho_vs_V0": 0.9952,
+      "ret_vs_V0_pct": 95.28,
+      "jaccard_vs_V0": 0.933
+    },
+    "V2": {
+      "ca_n": 2574,
+      "rho_vs_V0": 0.9315,
+      "ret_vs_V0_pct": 88.04,
+      "jaccard_vs_V0": 0.7658
+    },
+    "V3": {
+      "ca_n": 2534,
+      "rho_vs_V0": 0.9654,
+      "ret_vs_V0_pct": 91.76,
+      "jaccard_vs_V0": 0.8369
+    },
+    "V4": {
+      "ca_n": 2503,
+      "rho_vs_V0": 0.9487,
+      "ret_vs_V0_pct": 89.16,
+      "jaccard_vs_V0": 0.8032
+    },
+    "V5": {
+      "ca_n": 2487,
+      "rho_vs_V0": 0.9671,
+      "ret_vs_V0_pct": 91.28,
+      "jaccard_vs_V0": 0.8433
+    },
+    "V6": {
+      "ca_n": 2499,
+      "rho_vs_V0": 0.9766,
+      "ret_vs_V0_pct": 92.52,
+      "jaccard_vs_V0": 0.8608
+    },
+    "V7": {
+      "ca_n": 2592,
+      "rho_vs_V0": 0.8683,
+      "ret_vs_V0_pct": 83.31,
+      "jaccard_vs_V0": 0.6919
+    }
+  },
+  "rho_min_offdiag": 0.8062,
+  "ret_min_offdiag_pct": 76.47,
+  "always_ca_V0_V5": {
+    "variants": [
+      "V0",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "n_variants": 6,
+    "n_ever_ca": 3082,
+    "share_ever_ca_pct": 26.180768,
+    "n_always_ca": 1927,
+    "share_always_ca_pct": 16.369351,
+    "always_over_ever_ratio": 0.625243,
+    "always_share_of_V0_ca_pct": 77.110844,
+    "n_majority_ca": 2610,
+    "count_distribution": {
+      "0": 8690,
+      "1": 307,
+      "2": 165,
+      "3": 205,
+      "4": 173,
+      "5": 305,
+      "6": 1927
+    }
+  },
+  "always_ca_V0_V7": {
+    "variants": [
+      "V0",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7"
+    ],
+    "n_variants": 8,
+    "n_ever_ca": 3323,
+    "share_ever_ca_pct": 28.227999,
+    "n_always_ca": 1720,
+    "share_always_ca_pct": 14.610941,
+    "always_over_ever_ratio": 0.517605,
+    "always_share_of_V0_ca_pct": 68.827531,
+    "n_majority_ca": 2589,
+    "count_distribution": {
+      "0": 8449,
+      "1": 397,
+      "2": 182,
+      "3": 155,
+      "4": 171,
+      "5": 148,
+      "6": 138,
+      "7": 412,
+      "8": 1720
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "files": {
+    "png": "D:\\TubitakDeprem\\11_manuscripts\\03_screening_critical_district\\figures\\nh\\supp\\figS5_failure_models.png",
+    "pdf": "D:\\TubitakDeprem\\11_manuscripts\\03_screening_critical_district\\figures\\nh\\supp\\figS5_failure_models.pdf",
+    "png_mb": 4.147,
+    "pdf_mb": 2.479
+  },
+  "models": {
+    "B_ke": {
+      "mean_pct": 10.0,
+      "sd_pct": 5.773,
+      "min_pct": 0.002,
+      "max_pct": 19.998,
+      "core_mean_pct": 6.486,
+      "belt_mean_pct": 10.918,
+      "max_over_min": 11764.706
+    },
+    "B_haz": {
+      "mean_pct": 10.0,
+      "sd_pct": 6.911,
+      "min_pct": 6.464,
+      "max_pct": 25.857,
+      "core_mean_pct": 21.686,
+      "belt_mean_pct": 6.948,
+      "max_over_min": 4.0
+    },
+    "B_mix": {
+      "mean_pct": 10.0,
+      "sd_pct": 4.108,
+      "min_pct": 0.12,
+      "max_pct": 26.012,
+      "core_mean_pct": 12.07,
+      "belt_mean_pct": 9.459,
+      "max_over_min": 216.93
+    },
+    "B_emp": {
+      "mean_pct": 10.0,
+      "sd_pct": 2.419,
+      "min_pct": 5.404,
+      "max_pct": 17.033,
+      "core_mean_pct": 13.438,
+      "belt_mean_pct": 9.102,
+      "max_over_min": 3.152
+    }
+  },
+  "shared_scale": [
+    0.0,
+    0.262
+  ],
+  "expected_closure_rate_pct": 10.0,
+  "n_streets": 11772
+}

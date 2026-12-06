@@ -1,0 +1,1107 @@
+{
+  "task": "w5_decomposition",
+  "seed": 20261024,
+  "direction_contract": "indicator classes 1..5 (5=least vulnerable); higher KE_ni = more resilient; baseline CA = KE_ni < median AND nach_800 >= median",
+  "baseline": {
+    "n_streets": 11772,
+    "baseline_ca_n": 2499,
+    "baseline_ca_share_pct": 21.228338,
+    "primary_centrality": "nach_800",
+    "threshold_rule": "district_median"
+  },
+  "n_sources": 5,
+  "n_perturbations_total": 29,
+  "source_order_by_retained_median_desc": [
+    "indicator provenance",
+    "expert weights",
+    "imputation bounds",
+    "centrality measure",
+    "threshold scheme"
+  ],
+  "summary_by_source": {
+    "indicator provenance": {
+      "n_perturbations": 5,
+      "retained_median": 0.912765,
+      "retained_min": 0.880352,
+      "retained_max": 0.952781,
+      "retained_range": 0.072429,
+      "jaccard_median": 0.836861,
+      "jaccard_min": 0.76575,
+      "jaccard_max": 0.932994,
+      "jaccard_range": 0.167244,
+      "kappa_binary_median": 0.88704,
+      "kappa_binary_min": 0.830912,
+      "kappa_binary_max": 0.956149,
+      "kappa_binary_range": 0.125237,
+      "kappa_4class_median": 0.898486,
+      "kappa_4class_min": 0.843617,
+      "kappa_4class_max": 0.96161,
+      "kappa_4class_range": 0.117993
+    },
+    "expert weights": {
+      "n_perturbations": 8,
+      "retained_median": 0.886555,
+      "retained_min": 0.815926,
+      "retained_max": 0.960784,
+      "retained_range": 0.144858,
+      "jaccard_median": 0.798944,
+      "jaccard_min": 0.702861,
+      "jaccard_max": 0.933515,
+      "jaccard_range": 0.230654,
+      "kappa_binary_median": 0.858301,
+      "kappa_binary_min": 0.77918,
+      "kappa_binary_max": 0.956407,
+      "kappa_binary_range": 0.177227,
+      "kappa_4class_median": 0.873719,
+      "kappa_4class_min": 0.804187,
+      "kappa_4class_max": 0.960038,
+      "kappa_4class_range": 0.155851
+    },
+    "imputation bounds": {
+      "n_perturbations": 2,
+      "retained_median": 0.879152,
+      "retained_min": 0.833133,
+      "retained_max": 0.92517,
+      "retained_range": 0.092037,
+      "jaccard_median": 0.776342,
+      "jaccard_min": 0.691924,
+      "jaccard_max": 0.860759,
+      "jaccard_range": 0.168835,
+      "kappa_binary_median": 0.836352,
+      "kappa_binary_min": 0.7677,
+      "kappa_binary_max": 0.905004,
+      "kappa_binary_range": 0.137304,
+      "kappa_4class_median": 0.847473,
+      "kappa_4class_min": 0.77826,
+      "kappa_4class_max": 0.916686,
+      "kappa_4class_range": 0.138426
+    },
+    "centrality measure": {
+      "n_perturbations": 11,
+      "retained_median": 0.631052,
+      "retained_min": 0.511405,
+      "retained_max": 0.89996,
+      "retained_range": 0.388555,
+      "jaccard_median": 0.461402,
+      "jaccard_min": 0.305352,
+      "jaccard_max": 0.770205,
+      "jaccard_range": 0.464853,
+      "kappa_binary_median": 0.528943,
+      "kappa_binary_min": 0.291248,
+      "kappa_binary_max": 0.833722,
+      "kappa_binary_range": 0.542474,
+      "kappa_4class_median": 0.561533,
+      "kappa_4class_min": 0.34511,
+      "kappa_4class_max": 0.83204,
+      "kappa_4class_range": 0.48693
+    },
+    "threshold scheme": {
+      "n_perturbations": 3,
+      "retained_median": 0.370548,
+      "retained_min": 0.176471,
+      "retained_max": 0.584234,
+      "retained_range": 0.407763,
+      "jaccard_median": 0.370548,
+      "jaccard_min": 0.176471,
+      "jaccard_max": 0.584234,
+      "jaccard_range": 0.407763,
+      "kappa_binary_median": 0.481175,
+      "kappa_binary_min": 0.252388,
+      "kappa_binary_max": 0.688841,
+      "kappa_binary_range": 0.436453,
+      "kappa_4class_median": 1.0,
+      "kappa_4class_min": 1.0,
+      "kappa_4class_max": 1.0,
+      "kappa_4class_range": 0.0
+    }
+  },
+  "sub_summaries": {
+    "expert_weights_fixed_only_6": {
+      "n_perturbations": 6,
+      "retained_median": 0.860144,
+      "retained_min": 0.815926,
+      "retained_max": 0.960784,
+      "retained_range": 0.144858,
+      "jaccard_median": 0.781195,
+      "jaccard_min": 0.702861,
+      "jaccard_max": 0.933515,
+      "jaccard_range": 0.230654,
+      "kappa_binary_median": 0.844674,
+      "kappa_binary_min": 0.77918,
+      "kappa_binary_max": 0.956407,
+      "kappa_binary_range": 0.177227,
+      "kappa_4class_median": 0.859322,
+      "kappa_4class_min": 0.804187,
+      "kappa_4class_max": 0.960038,
+      "kappa_4class_range": 0.155851
+    },
+    "centrality_angular_5": {
+      "n_perturbations": 5,
+      "retained_median": 0.635054,
+      "retained_min": 0.511405,
+      "retained_max": 0.89996,
+      "retained_range": 0.388555,
+      "jaccard_median": 0.48906,
+      "jaccard_min": 0.35589,
+      "jaccard_max": 0.770205,
+      "jaccard_range": 0.414315,
+      "kappa_binary_median": 0.568396,
+      "kappa_binary_min": 0.401208,
+      "kappa_binary_max": 0.833722,
+      "kappa_binary_range": 0.432514,
+      "kappa_4class_median": 0.589789,
+      "kappa_4class_min": 0.448674,
+      "kappa_4class_max": 0.83204,
+      "kappa_4class_range": 0.383366
+    },
+    "centrality_density_6": {
+      "n_perturbations": 6,
+      "retained_median": 0.619847,
+      "retained_min": 0.566226,
+      "retained_max": 0.741096,
+      "retained_range": 0.17487,
+      "jaccard_median": 0.339959,
+      "jaccard_min": 0.305352,
+      "jaccard_max": 0.49214,
+      "jaccard_range": 0.186788,
+      "kappa_binary_median": 0.342329,
+      "kappa_binary_min": 0.291248,
+      "kappa_binary_max": 0.555028,
+      "kappa_binary_range": 0.26378,
+      "kappa_4class_median": 0.394705,
+      "kappa_4class_min": 0.34511,
+      "kappa_4class_max": 0.601258,
+      "kappa_4class_range": 0.256148
+    },
+    "centrality_family_split_ph2b": {
+      "ca_angular_majority_n": 1983,
+      "ca_density_majority_n": 3385,
+      "ca_both_majority_n": 1005,
+      "ca_all12_n": 201,
+      "ca_jaccard_families": 0.230346,
+      "ca_kappa_families": 0.205694
+    }
+  },
+  "monte_carlo_weight_details": {
+    "mc30": {
+      "alpha": 30,
+      "n_draws": 500,
+      "ca_n_mean": 2533.248,
+      "ca_n_median": 2538.5,
+      "ca_p80_share_ph2": 0.753101,
+      "ca_p50_share_ph2": 0.993998,
+      "retained_mean": 0.887107,
+      "retained_median": 0.891957,
+      "retained_p05": 0.803882,
+      "retained_p95": 0.943998,
+      "retained_min": 0.731092,
+      "retained_max": 0.971589,
+      "jaccard_mean": 0.789691,
+      "jaccard_median": 0.793357,
+      "jaccard_p05": 0.680887,
+      "jaccard_p95": 0.877258,
+      "kappa_binary_median": 0.853673,
+      "kappa_binary_p05": 0.757243,
+      "kappa_binary_p95": 0.917212,
+      "kappa_4class_median": 0.874362,
+      "kappa_4class_p05": 0.789302,
+      "kappa_4class_p95": 0.928464
+    },
+    "mc100": {
+      "alpha": 100,
+      "n_draws": 500,
+      "ca_n_mean": 2508.534,
+      "ca_n_median": 2506.5,
+      "ca_p80_share_ph2": 0.852741,
+      "ca_p50_share_ph2": 0.996399,
+      "retained_mean": 0.933136,
+      "retained_median": 0.939176,
+      "retained_p05": 0.882353,
+      "retained_p95": 0.967607,
+      "retained_min": 0.785914,
+      "retained_max": 0.982793,
+      "jaccard_mean": 0.87234,
+      "jaccard_median": 0.87514,
+      "jaccard_p05": 0.805244,
+      "jaccard_p95": 0.928153,
+      "kappa_binary_median": 0.915428,
+      "kappa_binary_p05": 0.863052,
+      "kappa_binary_p95": 0.952718,
+      "kappa_4class_median": 0.927455,
+      "kappa_4class_p05": 0.885609,
+      "kappa_4class_p95": 0.957784
+    }
+  },
+  "auxiliary_all_unobs_bounds": {
+    "V6_all_unobs": {
+      "description": "All unobserved A7 lower bound (ada_mod + missing set to class 1)",
+      "ca_n": 2407,
+      "retained": 0.839536,
+      "jaccard": 0.747151,
+      "kappa_binary": 0.817202,
+      "kappa_4class": 0.838594
+    },
+    "V7_all_unobs": {
+      "description": "All unobserved A7 upper bound (ada_mod + missing set to class 5)",
+      "ca_n": 2563,
+      "retained": 0.845938,
+      "jaccard": 0.717096,
+      "kappa_binary": 0.790127,
+      "kappa_4class": 0.81349
+    }
+  },
+  "key_gaps_retained_median": {
+    "indicator_provenance_minus_centrality": 0.281713,
+    "expert_weights_minus_centrality": 0.255503,
+    "expert_weights_fixed_minus_centrality": 0.229092,
+    "imputation_bounds_minus_centrality": 0.2481,
+    "indicator_provenance_minus_threshold": 0.542217
+  },
+  "perturbations": [
+    {
+      "source": "indicator provenance",
+      "perturbation": "V1",
+      "label": "V1: Drop B2 (assumed sidewalk)",
+      "perturbation_type": "fixed",
+      "ca_n": 2434,
+      "retained": 0.952781,
+      "jaccard": 0.932994,
+      "kappa_binary": 0.956149,
+      "kappa_4class": 0.96161,
+      "source_origin": "w1_results.json",
+      "verified_against_source": true,
+      "recomputed_metrics": "none",
+      "notes": "Drop B2 (remove assumed sidewalk width)"
+    },
+    {
+      "source": "indicator provenance",
+      "perturbation": "V3",
+      "label": "V3: Observed A7 only",
+      "perturbation_type": "fixed",
+      "ca_n": 2534,
+      "retained": 0.917567,
+      "jaccard": 0.836861,
+      "kappa_binary": 0.88704,
+      "kappa_4class": 0.898486,
+      "source_origin": "w1_results.json",
+      "verified_against_source": true,
+      "recomputed_metrics": "none",
+      "notes": "Observed A7 only (MAKS real + DASK parcel; ada_mod set to NaN)"
+    },
+    {
+      "source": "indicator provenance",
+      "perturbation": "V5",
+      "label": "V5: Drop B2 + observed A7 only",
+      "perturbation_type": "fixed",
+      "ca_n": 2487,
+      "retained": 0.912765,
+      "jaccard": 0.843253,
+      "kappa_binary": 0.892115,
+      "kappa_4class": 0.901372,
+      "source_origin": "w1_results.json",
+      "verified_against_source": true,
+      "recomputed_metrics": "none",
+      "notes": "Reliability-restricted (V1 + V3: drop B2 and use observed A7 only)"
+    },
+    {
+      "source": "indicator provenance",
+      "perturbation": "V4",
+      "label": "V4: Drop A7 completely",
+      "perturbation_type": "fixed",
+      "ca_n": 2503,
+      "retained": 0.891557,
+      "jaccard": 0.803172,
+      "kappa_binary": 0.861397,
+      "kappa_4class": 0.87401,
+      "source_origin": "w1_results.json",
+      "verified_against_source": true,
+      "recomputed_metrics": "none",
+      "notes": "Drop A7 completely"
+    },
+    {
+      "source": "indicator provenance",
+      "perturbation": "V2",
+      "label": "V2: Drop B1 (keep B2)",
+      "perturbation_type": "fixed",
+      "ca_n": 2574,
+      "retained": 0.880352,
+      "jaccard": 0.76575,
+      "kappa_binary": 0.830912,
+      "kappa_4class": 0.843617,
+      "source_origin": "w1_results.json",
+      "verified_against_source": true,
+      "recomputed_metrics": "none",
+      "notes": "Drop B1 (keep B2)"
+    },
+    {
+      "source": "expert weights",
+      "perturbation": "wt_experts_cr_lt_010",
+      "label": "Experts CR < 0.10 (10 of 17)",
+      "perturbation_type": "fixed",
+      "ca_n": 2474,
+      "retained": 0.960784,
+      "jaccard": 0.933515,
+      "kappa_binary": 0.956407,
+      "kappa_4class": 0.960038,
+      "source_origin": "ph2_results.json + recomputed_from_ph1",
+      "verified_against_source": true,
+      "recomputed_metrics": "jaccard,kappa_binary,kappa_4class",
+      "notes": "retained & ca_n verified vs ph2_results.json; Jaccard and kappas recomputed from ph1 inputs"
+    },
+    {
+      "source": "expert weights",
+      "perturbation": "mc100_median",
+      "label": "Dirichlet MC (alpha=100, 500 draws median)",
+      "perturbation_type": "mc_summary",
+      "ca_n": 2506,
+      "retained": 0.939176,
+      "jaccard": 0.87514,
+      "kappa_binary": 0.915428,
+      "kappa_4class": 0.927455,
+      "source_origin": "ph2_results.json + recomputed_mc_draws",
+      "verified_against_source": true,
+      "recomputed_metrics": "retained,jaccard,kappa_binary,kappa_4class",
+      "notes": "ca_n_mean/p80/p50 verified vs ph2_results.json; per-draw median shown (retained p05-p95: 0.882-0.968; ph2 ca_p80_share=0.853)"
+    },
+    {
+      "source": "expert weights",
+      "perturbation": "wt_bwm_only_dim_equal",
+      "label": "BWM indicators, equal dimensions",
+      "perturbation_type": "fixed",
+      "ca_n": 2379,
+      "retained": 0.918768,
+      "jaccard": 0.889233,
+      "kappa_binary": 0.926059,
+      "kappa_4class": 0.939158,
+      "source_origin": "ph2_results.json + recomputed_from_ph1",
+      "verified_against_source": true,
+      "recomputed_metrics": "jaccard,kappa_binary,kappa_4class",
+      "notes": "retained & ca_n verified vs ph2_results.json; Jaccard and kappas recomputed from ph1 inputs"
+    },
+    {
+      "source": "expert weights",
+      "perturbation": "mc30_median",
+      "label": "Dirichlet MC (alpha=30, 500 draws median)",
+      "perturbation_type": "mc_summary",
+      "ca_n": 2538,
+      "retained": 0.891957,
+      "jaccard": 0.793357,
+      "kappa_binary": 0.853673,
+      "kappa_4class": 0.874362,
+      "source_origin": "ph2_results.json + recomputed_mc_draws",
+      "verified_against_source": true,
+      "recomputed_metrics": "retained,jaccard,kappa_binary,kappa_4class",
+      "notes": "ca_n_mean/p80/p50 verified vs ph2_results.json; per-draw median shown (retained p05-p95: 0.804-0.944; ph2 ca_p80_share=0.753)"
+    },
+    {
+      "source": "expert weights",
+      "perturbation": "wt_ahp_only_indicator_equal",
+      "label": "AHP dimensions, equal indicators",
+      "perturbation_type": "fixed",
+      "ca_n": 2440,
+      "retained": 0.881152,
+      "jaccard": 0.804531,
+      "kappa_binary": 0.862928,
+      "kappa_4class": 0.873075,
+      "source_origin": "ph2_results.json + recomputed_from_ph1",
+      "verified_against_source": true,
+      "recomputed_metrics": "jaccard,kappa_binary,kappa_4class",
+      "notes": "retained & ca_n verified vs ph2_results.json; Jaccard and kappas recomputed from ph1 inputs"
+    },
+    {
+      "source": "expert weights",
+      "perturbation": "wt_equal_weights",
+      "label": "Equal weights (all dimensions & indicators)",
+      "perturbation_type": "fixed",
+      "ca_n": 2365,
+      "retained": 0.839136,
+      "jaccard": 0.75786,
+      "kappa_binary": 0.82642,
+      "kappa_4class": 0.84557,
+      "source_origin": "ph2_results.json + recomputed_from_ph1",
+      "verified_against_source": true,
+      "recomputed_metrics": "jaccard,kappa_binary,kappa_4class",
+      "notes": "retained & ca_n verified vs ph2_results.json; Jaccard and kappas recomputed from ph1 inputs"
+    },
+    {
+      "source": "expert weights",
+      "perturbation": "wt_legacy_null_as_1",
+      "label": "Legacy missing-as-class-1 rule",
+      "perturbation_type": "fixed",
+      "ca_n": 2380,
+      "retained": 0.831132,
+      "jaccard": 0.741256,
+      "kappa_binary": 0.81259,
+      "kappa_4class": 0.836689,
+      "source_origin": "ph2_results.json + recomputed_from_ph1",
+      "verified_against_source": true,
+      "recomputed_metrics": "jaccard,kappa_binary,kappa_4class",
+      "notes": "retained & ca_n verified vs ph2_results.json; Jaccard and kappas recomputed from ph1 inputs"
+    },
+    {
+      "source": "expert weights",
+      "perturbation": "wt_critic",
+      "label": "CRITIC objective weights",
+      "perturbation_type": "fixed",
+      "ca_n": 2441,
+      "retained": 0.815926,
+      "jaccard": 0.702861,
+      "kappa_binary": 0.77918,
+      "kappa_4class": 0.804187,
+      "source_origin": "ph2_results.json + recomputed_from_ph1",
+      "verified_against_source": true,
+      "recomputed_metrics": "jaccard,kappa_binary,kappa_4class",
+      "notes": "retained & ca_n verified vs ph2_results.json; Jaccard and kappas recomputed from ph1 inputs"
+    },
+    {
+      "source": "imputation bounds",
+      "perturbation": "V6",
+      "label": "V6: Imputed A7 lower bound (ada_mod=1)",
+      "perturbation_type": "fixed",
+      "ca_n": 2499,
+      "retained": 0.92517,
+      "jaccard": 0.860759,
+      "kappa_binary": 0.905004,
+      "kappa_4class": 0.916686,
+      "source_origin": "w1_results.json",
+      "verified_against_source": true,
+      "recomputed_metrics": "none",
+      "notes": "Imputed A7 lower bound (ada_mod set to class 1; missing kept NaN)"
+    },
+    {
+      "source": "imputation bounds",
+      "perturbation": "V7",
+      "label": "V7: Imputed A7 upper bound (ada_mod=5)",
+      "perturbation_type": "fixed",
+      "ca_n": 2592,
+      "retained": 0.833133,
+      "jaccard": 0.691924,
+      "kappa_binary": 0.7677,
+      "kappa_4class": 0.77826,
+      "source_origin": "w1_results.json",
+      "verified_against_source": true,
+      "recomputed_metrics": "none",
+      "notes": "Imputed A7 upper bound (ada_mod set to class 5; missing kept NaN)"
+    },
+    {
+      "source": "centrality measure",
+      "perturbation": "nach_400",
+      "label": "NACH 400 m (angular)",
+      "perturbation_type": "fixed",
+      "ca_n": 2670,
+      "retained": 0.89996,
+      "jaccard": 0.770205,
+      "kappa_binary": 0.833722,
+      "kappa_4class": 0.83204,
+      "source_origin": "ph2_results.json + ph2_quadrant_stability.csv + w1_results.json",
+      "verified_against_source": true,
+      "recomputed_metrics": "kappa_binary",
+      "notes": "retained/jaccard/kappa_4class verified vs ph2; per-measure kappa_binary recomputed and summary verified vs w1_results.json"
+    },
+    {
+      "source": "centrality measure",
+      "perturbation": "nach_n",
+      "label": "NACH global (angular)",
+      "perturbation_type": "fixed",
+      "ca_n": 2372,
+      "retained": 0.77431,
+      "jaccard": 0.65906,
+      "kappa_binary": 0.740937,
+      "kappa_4class": 0.761634,
+      "source_origin": "ph2_results.json + ph2_quadrant_stability.csv + w1_results.json",
+      "verified_against_source": true,
+      "recomputed_metrics": "kappa_binary",
+      "notes": "retained/jaccard/kappa_4class verified vs ph2; per-measure kappa_binary recomputed and summary verified vs w1_results.json"
+    },
+    {
+      "source": "centrality measure",
+      "perturbation": "betweenness_400",
+      "label": "Betweenness 400 m (metric/density)",
+      "perturbation_type": "fixed",
+      "ca_n": 3268,
+      "retained": 0.741096,
+      "jaccard": 0.473052,
+      "kappa_binary": 0.528943,
+      "kappa_4class": 0.561533,
+      "source_origin": "ph2_results.json + ph2_quadrant_stability.csv + w1_results.json",
+      "verified_against_source": true,
+      "recomputed_metrics": "kappa_binary",
+      "notes": "retained/jaccard/kappa_4class verified vs ph2; per-measure kappa_binary recomputed and summary verified vs w1_results.json"
+    },
+    {
+      "source": "centrality measure",
+      "perturbation": "betweenness_800",
+      "label": "Betweenness 800 m (metric/density)",
+      "perturbation_type": "fixed",
+      "ca_n": 3101,
+      "retained": 0.739096,
+      "jaccard": 0.49214,
+      "kappa_binary": 0.555028,
+      "kappa_4class": 0.601258,
+      "source_origin": "ph2_results.json + ph2_quadrant_stability.csv + w1_results.json",
+      "verified_against_source": true,
+      "recomputed_metrics": "kappa_binary",
+      "notes": "retained/jaccard/kappa_4class verified vs ph2; per-measure kappa_binary recomputed and summary verified vs w1_results.json"
+    },
+    {
+      "source": "centrality measure",
+      "perturbation": "nain_400",
+      "label": "NAIN 400 m (angular)",
+      "perturbation_type": "fixed",
+      "ca_n": 2333,
+      "retained": 0.635054,
+      "jaccard": 0.48906,
+      "kappa_binary": 0.568396,
+      "kappa_4class": 0.589789,
+      "source_origin": "ph2_results.json + ph2_quadrant_stability.csv + w1_results.json",
+      "verified_against_source": true,
+      "recomputed_metrics": "kappa_binary",
+      "notes": "retained/jaccard/kappa_4class verified vs ph2; per-measure kappa_binary recomputed and summary verified vs w1_results.json"
+    },
+    {
+      "source": "centrality measure",
+      "perturbation": "harmonic_400",
+      "label": "Harmonic 400 m (metric/density)",
+      "perturbation_type": "fixed",
+      "ca_n": 3572,
+      "retained": 0.631052,
+      "jaccard": 0.350912,
+      "kappa_binary": 0.359527,
+      "kappa_4class": 0.409002,
+      "source_origin": "ph2_results.json + ph2_quadrant_stability.csv + w1_results.json",
+      "verified_against_source": true,
+      "recomputed_metrics": "kappa_binary",
+      "notes": "retained/jaccard/kappa_4class verified vs ph2; per-measure kappa_binary recomputed and summary verified vs w1_results.json"
+    },
+    {
+      "source": "centrality measure",
+      "perturbation": "nain_800",
+      "label": "NAIN 800 m (angular)",
+      "perturbation_type": "fixed",
+      "ca_n": 2442,
+      "retained": 0.62425,
+      "jaccard": 0.461402,
+      "kappa_binary": 0.53358,
+      "kappa_4class": 0.582563,
+      "source_origin": "ph2_results.json + ph2_quadrant_stability.csv + w1_results.json",
+      "verified_against_source": true,
+      "recomputed_metrics": "kappa_binary",
+      "notes": "retained/jaccard/kappa_4class verified vs ph2; per-measure kappa_binary recomputed and summary verified vs w1_results.json"
+    },
+    {
+      "source": "centrality measure",
+      "perturbation": "harmonic_800",
+      "label": "Harmonic 800 m (metric/density)",
+      "perturbation_type": "fixed",
+      "ca_n": 3645,
+      "retained": 0.608643,
+      "jaccard": 0.329007,
+      "kappa_binary": 0.325132,
+      "kappa_4class": 0.380408,
+      "source_origin": "ph2_results.json + ph2_quadrant_stability.csv + w1_results.json",
+      "verified_against_source": true,
+      "recomputed_metrics": "kappa_binary",
+      "notes": "retained/jaccard/kappa_4class verified vs ph2; per-measure kappa_binary recomputed and summary verified vs w1_results.json"
+    },
+    {
+      "source": "centrality measure",
+      "perturbation": "gravity_bina_800",
+      "label": "Gravity 800 m (metric/density)",
+      "perturbation_type": "fixed",
+      "ca_n": 3575,
+      "retained": 0.578631,
+      "jaccard": 0.312446,
+      "kappa_binary": 0.301607,
+      "kappa_4class": 0.35704,
+      "source_origin": "ph2_results.json + ph2_quadrant_stability.csv + w1_results.json",
+      "verified_against_source": true,
+      "recomputed_metrics": "kappa_binary",
+      "notes": "retained/jaccard/kappa_4class verified vs ph2; per-measure kappa_binary recomputed and summary verified vs w1_results.json"
+    },
+    {
+      "source": "centrality measure",
+      "perturbation": "reach_bina_800",
+      "label": "Reach 800 m (metric/density)",
+      "perturbation_type": "fixed",
+      "ca_n": 3550,
+      "retained": 0.566226,
+      "jaccard": 0.305352,
+      "kappa_binary": 0.291248,
+      "kappa_4class": 0.34511,
+      "source_origin": "ph2_results.json + ph2_quadrant_stability.csv + w1_results.json",
+      "verified_against_source": true,
+      "recomputed_metrics": "kappa_binary",
+      "notes": "retained/jaccard/kappa_4class verified vs ph2; per-measure kappa_binary recomputed and summary verified vs w1_results.json"
+    },
+    {
+      "source": "centrality measure",
+      "perturbation": "nain_n",
+      "label": "NAIN global (angular)",
+      "perturbation_type": "fixed",
+      "ca_n": 2370,
+      "retained": 0.511405,
+      "jaccard": 0.35589,
+      "kappa_binary": 0.401208,
+      "kappa_4class": 0.448674,
+      "source_origin": "ph2_results.json + ph2_quadrant_stability.csv + w1_results.json",
+      "verified_against_source": true,
+      "recomputed_metrics": "kappa_binary",
+      "notes": "retained/jaccard/kappa_4class verified vs ph2; per-measure kappa_binary recomputed and summary verified vs w1_results.json"
+    },
+    {
+      "source": "threshold scheme",
+      "perturbation": "p60",
+      "label": "P60 cut (bottom 40% KE, top 40% NACH)",
+      "perturbation_type": "fixed",
+      "ca_n": 1460,
+      "retained": 0.584234,
+      "jaccard": 0.584234,
+      "kappa_binary": 0.688841,
+      "kappa_4class": 1.0,
+      "source_origin": "ph2_results.json + ph2_quadrant_stability.csv",
+      "verified_against_source": true,
+      "recomputed_metrics": "kappa_binary",
+      "notes": "Strict subset of baseline CA (retained == jaccard); kappa_4class=1.0 on 9,544 classified streets; kappa_binary computed on all 11,772 streets"
+    },
+    {
+      "source": "threshold scheme",
+      "perturbation": "tercile",
+      "label": "Tercile cut (bottom/top 33%)",
+      "perturbation_type": "fixed",
+      "ca_n": 926,
+      "retained": 0.370548,
+      "jaccard": 0.370548,
+      "kappa_binary": 0.481175,
+      "kappa_4class": 1.0,
+      "source_origin": "ph2_results.json + ph2_quadrant_stability.csv",
+      "verified_against_source": true,
+      "recomputed_metrics": "kappa_binary",
+      "notes": "Strict subset of baseline CA (retained == jaccard); kappa_4class=1.0 on 5,276 classified streets; kappa_binary computed on all 11,772 streets"
+    },
+    {
+      "source": "threshold scheme",
+      "perturbation": "p75",
+      "label": "P75 cut (bottom 25% KE, top 25% NACH)",
+      "perturbation_type": "fixed",
+      "ca_n": 441,
+      "retained": 0.176471,
+      "jaccard": 0.176471,
+      "kappa_binary": 0.252388,
+      "kappa_4class": 1.0,
+      "source_origin": "ph2_results.json + ph2_quadrant_stability.csv",
+      "verified_against_source": true,
+      "recomputed_metrics": "kappa_binary",
+      "notes": "Strict subset of baseline CA (retained == jaccard); kappa_4class=1.0 on 6,600 classified streets; kappa_binary computed on all 11,772 streets"
+    }
+  ],
+  "verification_audit": {
+    "all_source_checks_passed": true,
+    "tolerance": 2e-06,
+    "entries": [
+      {
+        "source": "indicator provenance",
+        "perturbation": "V1",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_binary",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [],
+        "status": "exact_match"
+      },
+      {
+        "source": "indicator provenance",
+        "perturbation": "V2",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_binary",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [],
+        "status": "exact_match"
+      },
+      {
+        "source": "indicator provenance",
+        "perturbation": "V3",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_binary",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [],
+        "status": "exact_match"
+      },
+      {
+        "source": "indicator provenance",
+        "perturbation": "V4",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_binary",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [],
+        "status": "exact_match"
+      },
+      {
+        "source": "indicator provenance",
+        "perturbation": "V5",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_binary",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [],
+        "status": "exact_match"
+      },
+      {
+        "source": "imputation bounds",
+        "perturbation": "V6",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_binary",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [],
+        "status": "exact_match"
+      },
+      {
+        "source": "imputation bounds",
+        "perturbation": "V7",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_binary",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [],
+        "status": "exact_match"
+      },
+      {
+        "source": "expert weights",
+        "perturbation": "wt_experts_cr_lt_010",
+        "verified_fields": [
+          "ca_n",
+          "retained"
+        ],
+        "recomputed_fields": [
+          "jaccard",
+          "kappa_binary",
+          "kappa_4class"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "expert weights",
+        "perturbation": "wt_bwm_only_dim_equal",
+        "verified_fields": [
+          "ca_n",
+          "retained"
+        ],
+        "recomputed_fields": [
+          "jaccard",
+          "kappa_binary",
+          "kappa_4class"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "expert weights",
+        "perturbation": "wt_ahp_only_indicator_equal",
+        "verified_fields": [
+          "ca_n",
+          "retained"
+        ],
+        "recomputed_fields": [
+          "jaccard",
+          "kappa_binary",
+          "kappa_4class"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "expert weights",
+        "perturbation": "wt_equal_weights",
+        "verified_fields": [
+          "ca_n",
+          "retained"
+        ],
+        "recomputed_fields": [
+          "jaccard",
+          "kappa_binary",
+          "kappa_4class"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "expert weights",
+        "perturbation": "wt_legacy_null_as_1",
+        "verified_fields": [
+          "ca_n",
+          "retained"
+        ],
+        "recomputed_fields": [
+          "jaccard",
+          "kappa_binary",
+          "kappa_4class"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "expert weights",
+        "perturbation": "wt_critic",
+        "verified_fields": [
+          "ca_n",
+          "retained"
+        ],
+        "recomputed_fields": [
+          "jaccard",
+          "kappa_binary",
+          "kappa_4class"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "expert weights",
+        "perturbation": "mc30_median",
+        "verified_fields": [
+          "ca_n_mean",
+          "ca_p80_share",
+          "ca_p50_share"
+        ],
+        "recomputed_fields": [
+          "retained",
+          "jaccard",
+          "kappa_binary",
+          "kappa_4class"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "expert weights",
+        "perturbation": "mc100_median",
+        "verified_fields": [
+          "ca_n_mean",
+          "ca_p80_share",
+          "ca_p50_share"
+        ],
+        "recomputed_fields": [
+          "retained",
+          "jaccard",
+          "kappa_binary",
+          "kappa_4class"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "threshold scheme",
+        "perturbation": "p60",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [
+          "kappa_binary"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "threshold scheme",
+        "perturbation": "tercile",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [
+          "kappa_binary"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "threshold scheme",
+        "perturbation": "p75",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [
+          "kappa_binary"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "centrality measure",
+        "perturbation": "nach_400",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [
+          "kappa_binary"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "centrality measure",
+        "perturbation": "nain_400",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [
+          "kappa_binary"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "centrality measure",
+        "perturbation": "nain_800",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [
+          "kappa_binary"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "centrality measure",
+        "perturbation": "nach_n",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [
+          "kappa_binary"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "centrality measure",
+        "perturbation": "nain_n",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [
+          "kappa_binary"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "centrality measure",
+        "perturbation": "betweenness_400",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [
+          "kappa_binary"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "centrality measure",
+        "perturbation": "betweenness_800",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [
+          "kappa_binary"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "centrality measure",
+        "perturbation": "harmonic_400",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [
+          "kappa_binary"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "centrality measure",
+        "perturbation": "harmonic_800",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [
+          "kappa_binary"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "centrality measure",
+        "perturbation": "gravity_bina_800",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [
+          "kappa_binary"
+        ],
+        "status": "verified_and_recomputed"
+      },
+      {
+        "source": "centrality measure",
+        "perturbation": "reach_bina_800",
+        "verified_fields": [
+          "ca_n",
+          "retained",
+          "jaccard",
+          "kappa_4class"
+        ],
+        "recomputed_fields": [
+          "kappa_binary"
+        ],
+        "status": "verified_and_recomputed"
+      }
+    ]
+  },
+  "runtime_sec": 3.561
+}

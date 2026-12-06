@@ -1,0 +1,119 @@
+{
+  "files": {
+    "png": "D:\\TubitakDeprem\\11_manuscripts\\03_screening_critical_district\\figures\\nh\\supp\\figS4_centrality_measures.png",
+    "pdf": "D:\\TubitakDeprem\\11_manuscripts\\03_screening_critical_district\\figures\\nh\\supp\\figS4_centrality_measures.pdf",
+    "png_mb": 4.745,
+    "pdf_mb": 2.724
+  },
+  "measures": [
+    {
+      "measure": "nach_800",
+      "family": "angular",
+      "rho_ke": 0.1813,
+      "ca_n": 2499,
+      "ca_core_pct": 11.28,
+      "q75_core_pct": 22.05
+    },
+    {
+      "measure": "nach_400",
+      "family": "angular",
+      "rho_ke": 0.1063,
+      "ca_n": 2670,
+      "ca_core_pct": 9.85,
+      "q75_core_pct": 22.19
+    },
+    {
+      "measure": "nach_n",
+      "family": "angular",
+      "rho_ke": 0.291,
+      "ca_n": 2372,
+      "ca_core_pct": 11.0,
+      "q75_core_pct": 22.63
+    },
+    {
+      "measure": "nain_400",
+      "family": "angular",
+      "rho_ke": 0.2887,
+      "ca_n": 2333,
+      "ca_core_pct": 20.32,
+      "q75_core_pct": 46.11
+    },
+    {
+      "measure": "nain_800",
+      "family": "angular",
+      "rho_ke": 0.2237,
+      "ca_n": 2442,
+      "ca_core_pct": 21.13,
+      "q75_core_pct": 47.54
+    },
+    {
+      "measure": "nain_n",
+      "family": "angular",
+      "rho_ke": 0.2522,
+      "ca_n": 2370,
+      "ca_core_pct": 18.95,
+      "q75_core_pct": 34.76
+    },
+    {
+      "measure": "betweenness_400",
+      "family": "density",
+      "rho_ke": -0.1969,
+      "ca_n": 3268,
+      "ca_core_pct": 4.53,
+      "q75_core_pct": 3.7
+    },
+    {
+      "measure": "betweenness_800",
+      "family": "density",
+      "rho_ke": -0.1013,
+      "ca_n": 3101,
+      "ca_core_pct": 3.48,
+      "q75_core_pct": 2.99
+    },
+    {
+      "measure": "harmonic_400",
+      "family": "density",
+      "rho_ke": -0.3251,
+      "ca_n": 3572,
+      "ca_core_pct": 3.02,
+      "q75_core_pct": 2.55
+    },
+    {
+      "measure": "harmonic_800",
+      "family": "density",
+      "rho_ke": -0.3259,
+      "ca_n": 3645,
+      "ca_core_pct": 1.12,
+      "q75_core_pct": 0.24
+    },
+    {
+      "measure": "gravity_bina_800",
+      "family": "density",
+      "rho_ke": -0.3729,
+      "ca_n": 3575,
+      "ca_core_pct": 1.62,
+      "q75_core_pct": 0.0
+    },
+    {
+      "measure": "reach_bina_800",
+      "family": "density",
+      "rho_ke": -0.3128,
+      "ca_n": 3550,
+      "ca_core_pct": 0.31,
+      "q75_core_pct": 0.0
+    }
+  ],
+  "jaccard_summary": {
+    "within_angular_mean": 0.4821,
+    "within_angular_min": 0.3444,
+    "within_angular_max": 0.7702,
+    "within_density_mean": 0.7035,
+    "within_density_min": 0.5731,
+    "within_density_max": 0.9056,
+    "between_families_mean": 0.3105,
+    "between_families_min": 0.1386,
+    "between_families_max": 0.5488,
+    "family_majority_jaccard": 0.2303
+  },
+  "district_core_share_pct": 20.71
+}
