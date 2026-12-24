@@ -1,4 +1,4 @@
-"""Fig. 6 (Natural Hazards) -- Observed 2020 damage check in Konak.
+"""Fig. 6 -- Observed 2020 damage check in Konak.
 
 (a) Inspection exposure vs. observed MOD+ damage by assessed-building count class
     in the 30 m street buffer (mean inspection share bars + MOD+ street rate line).

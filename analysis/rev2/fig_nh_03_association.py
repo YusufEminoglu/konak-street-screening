@@ -1,4 +1,4 @@
-"""Fig. 3 (Natural Hazards) -- Association between KE_ni and network centrality.
+"""Fig. 3 -- Association between KE_ni and network centrality.
 
 (a) Forest plot of Spearman rho(KE_ni, centrality) across 12 centrality measures
     grouped into angular and metric/density families, showing district, core, and

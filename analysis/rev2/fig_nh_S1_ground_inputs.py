@@ -1,4 +1,4 @@
-"""Natural Hazards Supplementary Figure S1 -- Ground-condition input layers and H construction.
+"""Supplementary Figure S1 -- Ground-condition input layers and H construction.
 
 Produces 600 dpi PNG and vector PDF (174 mm wide) in P/figures/nh/supp/:
   - figS1_ground_inputs.png

@@ -1,4 +1,4 @@
-"""Figure 7 (Natural Hazards manuscript): emergency-access test.
+"""Figure 7: emergency-access test.
 
 (a) Share of the expected loss of access to hospitals and fire stations (capped 10 km, combined)
     averted versus the protected budget k, one panel per failure model, five highlighted lists and

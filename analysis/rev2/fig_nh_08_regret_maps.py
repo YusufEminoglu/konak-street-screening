@@ -1,4 +1,4 @@
-"""Figure 8 (Natural Hazards manuscript): robustness across failure models and where the lists protect.
+"""Figure 8: robustness across failure models and where the lists protect.
 
 (a) Heat-table of all 25 distinct lists x 4 failure models: share of access loss averted at k = 500
     (combined, capped 10 km) and the maximum regret across the models; rows grouped by list family

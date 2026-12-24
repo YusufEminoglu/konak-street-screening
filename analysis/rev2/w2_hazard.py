@@ -1,4 +1,4 @@
-"""Rev2 Task W2 -- seismic ground-condition hazard layer (reviewer point 2).
+"""Rev2 Task W2 -- seismic ground-condition hazard layer.
 
 Inspects the published DİRİ ground-condition layers in Konak District (Izmir),
 computes length-weighted shares and majority classes per street segment in

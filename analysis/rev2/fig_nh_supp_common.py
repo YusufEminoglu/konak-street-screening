@@ -1,5 +1,5 @@
 """HOUSE RULES -- Shared style, palette, mm-layout, and study-area map helpers
-for all Natural Hazards manuscript and Online Resource figures (Paper 03).
+for all manuscript and Online Resource figures (Paper 03).
 
 HOUSE RULES (binding for every figure script)
 ---------------------------------------------
@@ -7,8 +7,7 @@ HOUSE RULES (binding for every figure script)
    - Double-column width = 174 mm (`FULL_W_MM`), height <= 234 mm (`MAX_H_MM`).
    - Save 600 dpi PNG + vector PDF (`pdf.fonttype = 42`, `ps.fonttype = 42`,
      dense street layers `rasterized=True`, PDF < 10 MB) via `save_nh_figure()`.
-   - English only. Never write "revision", "rev2", "reviewer", "rejected",
-     "W1".."W9", "MAKS", "DASK", or "Adalet" in any figure text.
+   - English only.
 
 2. Nothing outside the study area:
    - Study area = 113 analysed Konak neighbourhoods (`load_konak_base()["dist_geom"]`),
@@ -99,7 +98,7 @@ FIG_SUPP = FIG_MAIN / "supp"
 SEED = common.SEED  # 20261024
 
 # ---------------------------------------------------------------------------
-# Layout & typography constants (mm-based, Springer Natural Hazards)
+# Layout & typography constants (mm-based)
 # ---------------------------------------------------------------------------
 IN = P.IN  # 1 / 25.4 inches per mm
 FULL_W_MM = 174.0

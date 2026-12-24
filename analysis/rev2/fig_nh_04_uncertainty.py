@@ -1,4 +1,4 @@
-"""Fig. 4 (Natural Hazards) -- Uncertainty decomposition of the Critical Axis.
+"""Fig. 4 -- Uncertainty decomposition of the Critical Axis.
 
 (a) Horizontal range-and-dot plot of baseline Critical Axis retention (%) across
     five sources of methodological change, ordered by source median, separating

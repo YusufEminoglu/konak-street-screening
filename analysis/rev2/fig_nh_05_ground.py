@@ -1,4 +1,4 @@
-"""Natural Hazards Figure 5 -- Ground-condition inversion in Konak District.
+"""Figure 5 -- Ground-condition inversion in Konak District.
 
 Produces 600 dpi PNG and vector PDF (174 mm wide) in P/figures/nh/:
   - fig05_ground.png

@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 PREFIXES = ["ph1", "ph2", "ph2b", "ph3", "ph4", "ref", "vintage", "der"]
-# rev2 (Natural Hazards resubmission): flat result files in <results_dir>/rev2/
+# rev2: flat result files in <results_dir>/rev2/
 REV2_PREFIXES = ["r2w1", "r2w2", "r2w4a", "r2w4d", "r2w5", "r2w6", "r2w7", "r2w9"]
 
 

@@ -1,4 +1,4 @@
-"""Natural Hazards Figure 1 -- Study area: Konak District, Izmir.
+"""Figure 1 -- Study area: Konak District, Izmir.
 
 Produces 600 dpi PNG and vector PDF (174 mm wide) in P/figures/nh/:
   - fig01_study_area.png

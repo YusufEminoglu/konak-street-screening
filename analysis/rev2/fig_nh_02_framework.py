@@ -1,8 +1,8 @@
-"""Figure 2: Methodological framework (illustrated flowchart) for Natural Hazards submission.
+"""Figure 2: Methodological framework (illustrated flowchart).
 
 Built in the _figkit visual language (Lato typography, dashed tier frames, numbered stage
 cards, mini-illustrations, formula boxes, result chips, and rounded conduits) and harmonised
-to the binding Natural Hazards palette, common mm/px grid, equal gutters, and consistent
+to the shared palette, common mm/px grid, equal gutters, and consistent
 line spacing. Every reported statistic is read at runtime from the pipeline JSON outputs.
 
 Canvas: 4110 x 5400 px at 600 dpi (exact 174.0 x 228.6 mm Springer double-column print size).
